@@ -140,3 +140,10 @@ body.night #view-train #study-filters .task-pill[aria-pressed=true]{color:var(--
  #task-card-container .row-toggle-btn[aria-pressed=true]:not(:disabled)>div::after{animation:select-option .16s ease-out}
  @keyframes select-option{from{transform:scale(.8)}to{transform:scale(1)}}
 }
+/* Keep a circular help mark inside the full 44px mobile tap target. */
+@media(pointer:coarse),(max-width:675px){
+ #app-rail #view-train #site-help{display:grid;place-items:center;min-width:44px;width:44px;min-height:44px;height:44px;border:0;background:transparent;margin:-5px -7px}
+ #app-rail #view-train #site-help:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid #ffffff75;background:#ffffff10}
+}
+#app-rail #view-train #study-filters #btn-train-topics{box-shadow:none}
+#app-rail #view-train #study-filters #btn-train-topics.specific{border-color:var(--accent)}
