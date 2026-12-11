@@ -38,13 +38,20 @@ function syncTrainingButtons() {
     button.classList.toggle('bg-red-600',active);
     button.classList.toggle('bg-panel',!active);
   });
+  if(trainMode==='mistakes' && !state.mistakeQueue.length){
+    document.querySelectorAll('#train-topics .is-current').forEach(b=>b.classList.remove('is-current'));
+  }
   const toggle = document.getElementById('btn-train-topics');
   const specific = expertNumbers.includes(Number(selectedTaskFilter));
   toggle.classList.toggle('specific',specific);
-  toggle.textContent = (specific ? '№ '+selectedTaskFilter : 'Темы') + ' ⌄';
+  const labels = {mix:"Все темы",mix_orfo:"Орфография",mix_punkt:"Пунктуация"};
+  toggle.textContent = (specific ? "№ "+selectedTaskFilter : compactFilters.matches ? labels[selectedTaskFilter] : "Темы");
 }
 
 function enhanceQuestion(container) {
+  for(const b of numberedFilters){
+    b.classList.toggle('is-current',b.dataset.task===String(currentTask.num));
+  }
   rememberTraining();
   const reading = container.querySelector(':scope > .bg-obsidian');
   if (reading) {
@@ -90,3 +97,29 @@ function enhanceQuestion(container) {
   }
   if (container.getBoundingClientRect().top < 64) container.scrollIntoView({block:'start'});
 }
+
+const compactFilters=matchMedia('(max-width: 675px)');
+const groupFilters=[...document.querySelectorAll('#study-filters .task-pill')];
+function positionFilters(){
+  const group=document.querySelector('#study-filters'), topics=document.querySelector('#train-topics');
+  (compactFilters.matches?topics:group).prepend(...groupFilters);
+  syncTrainingButtons();
+}
+compactFilters.addEventListener('change',positionFilters);
+document.addEventListener('DOMContentLoaded',positionFilters);
+const numberedFilters=[...document.querySelectorAll('#train-topics [data-task]')];
+for (const button of numberedFilters) button.setAttribute('aria-label',button.textContent);
+function labelNumbers(){
+  for(const button of numberedFilters){
+    button.textContent=compactFilters.matches?button.getAttribute('aria-label'):button.dataset.task;
+  }
+  setTopicPicker(false);
+}
+compactFilters.addEventListener('change',labelNumbers);
+document.addEventListener('DOMContentLoaded',labelNumbers);
+function dockModes(){
+  const target=document.querySelector(compactFilters.matches?'#mobile-mode-dock':'.trainer-heading');
+  target.append(document.getElementById('study-modes'));
+}
+compactFilters.addEventListener('change',dockModes);
+dockModes();

@@ -267,7 +267,3 @@ async function drawExercises(numbers,level,{one=false,valid=()=>true}={}){
     next(0);
   });
 }
-
-function analysisParagraphs(task) {
-  return '<div class="analysis-passage">'+task.rows.map(row=>'<p><b>('+row.n+')</b> '+escapeHtml(row.text)+'</p>').join('')+'</div>';
-}

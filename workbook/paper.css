@@ -1,0 +1,99 @@
+/* The exam uses an independent print palette even in night editions. */
+body[data-view=kim][data-edition] {--canvas:#e9edf2;--study-paper:#fff;--study-ink:#172337;--study-muted:#47576d;--study-green:#243956;--study-line:#ccd3dd;--r:9px;--small:8px;background:var(--canvas);color:#171e2d}
+body[data-view=kim] #app-rail #view-kim{max-width:1040px;margin:auto;font-family:Inter,sans-serif}
+#view-kim #kim-lobby .exam-intro{border-radius:3px;box-shadow:0 4px 0 -1px #fff,0 5px 0 #ced3de,0 12px 26px #192e4510;background:white;border:1px solid #d6dbe3;padding:clamp(18px,3.4vw,38px)}
+.paper-title,.paper-running{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#kim-lobby .paper-title{padding-bottom:14px;border-bottom:2px solid #1d2735}
+#kim-lobby .paper-title .trainer-label{font:600 .8rem/1.4 Inter,sans-serif;text-transform:uppercase;color:#283349;letter-spacing:.09em}
+#kim-lobby .kim-barcode{height:26px;flex:none}
+#view-kim #kim-lobby h2{font:700 clamp(1.9rem,4vw,2.8rem)/1.15 "PT Serif",serif;color:#141e32;margin:22px 0 5px;letter-spacing:-.04em}
+#view-kim #kim-lobby .exam-intro p{font-size:.95rem;color:#536078}
+#kim-lobby .exam-mode-picker{margin-top:23px}
+#kim-lobby .exam-mode-picker legend{font:650 .84rem Inter;color:#1b273b}
+#view-kim #kim-lobby .exam-mode-picker label{padding:15px;border-radius:7px;border-color:#d3dbe5;background:white}
+#view-kim #kim-lobby .exam-mode-picker label:has(:checked){border-color:#2b4262;background:#f2f5fa;box-shadow:inset 2px 0 #2b4262}
+#kim-lobby .exam-mode-picker small{color:#48596b;font-size:.85rem;line-height:1.5}
+#kim-lobby .exam-mode-picker strong{color:#152033;font-weight:650}
+#kim-lobby h3.text-white{font:700 1.35rem "PT Serif",serif;color:#16243a}
+#kim-lobby .trainer-exam-link{padding:0 18px;border-radius:7px;background:#1c314d;font-size:.88rem}
+#kim-lobby>div:has(#btn-kim-random){margin-top:30px}
+#kim-lobby #kim-variants-grid{gap:13px}
+#kim-lobby #kim-variants-grid .kim-var-btn{border-radius:2px;position:relative;padding:18px;background:linear-gradient(-135deg,#e9edf2 12px,#ccd3dd 12.5px,#dbe1e9 23px,white 23.5px);border:0;box-shadow:0 3px 6px #192e450b}
+#kim-lobby #kim-variants-grid .kim-var-btn:hover{box-shadow:0 5px 15px #192e451c;transform:translateY(-2px)}
+#kim-lobby .kim-var-btn .font-black{font:700 1.08rem "PT Serif",serif}
+#kim-lobby .kim-var-btn .icon-arrow-right{display:none}
+#kim-lobby .kim-var-btn>div:last-child{margin-top:18px;padding-top:10px;border-top:1px solid #e2e6eb}
+#kim-lobby .kim-var-btn>div:last-child .bg-slate-800{background:none;color:#596779;padding:0;font:500 .8rem Inter}
+body[data-view=kim] #kim-exam-workspace{max-width:870px}
+body[data-view=kim] .exam-toolbar{top:0;border-radius:0 0 10px 10px;background:#1c2c46;color:white;border:0;box-shadow:0 4px 16px #192d4914;padding:12px 18px}
+body[data-view=kim] #kim-map-panel{border-color:#ffffff40;padding-top:5px}
+body[data-view=kim] #kim-map-panel summary{color:#e1e7f3;font-size:.83rem;font-weight:500}
+body[data-view=kim] .exam-toolbar .exam-tool,#kim-bar-filled,#kim-bar-timer:not(.exam-clock-low){background:#ffffff0b;border:1px solid #ffffff30;color:white;border-radius:6px;font-weight:550}
+body[data-view=kim] .exam-toolbar .exam-tool.answered{background:#b9eddb;color:#003d2e}
+body[data-view=kim] .exam-toolbar #btn-kim-submit-top{background:white;color:#14253c;font-weight:700;padding-inline:19px}
+#kim-bar-timer:not(.exam-clock-low){font-weight:700}
+body.exam-focus #app-rail main{padding-top:0}
+#kim-paper-sheet.kim-paper{font:400 1.1rem/1.41 "PT Serif","Times New Roman",serif;color:#111;background:#fff;padding:42px clamp(32px,5vw,65px);border:none;border-radius:0;box-shadow:0 3px 15px #23314612}
+.paper-running{font:400 .94rem "PT Serif",serif;border-bottom:1px solid #161616;padding:0 0 5px}
+.paper-start h2{font-size:1.13em;text-align:center;font-weight:700;margin:25px 0 15px}
+.paper-instruction{border:1.25px solid #161616;padding:.65em .9em;font-size:.96em;line-height:1.4;font-style:italic}
+#kim-paper-sheet .exam-question{padding:0;margin-top:2.2em;border:0;scroll-margin-top:125px}
+#kim-paper-sheet .exam-question>div.flex{gap:1em;align-items:start}
+#kim-paper-sheet .exam-question>div>.flex-1,#kim-paper-sheet .exam-question .pl-1{font:inherit;padding:0;text-align:start;overflow-wrap:anywhere}
+#kim-paper-sheet .printed-prompt{font-weight:400}
+#kim-paper-sheet .kim-num-box{font:700 1em "PT Serif",serif;width:2.25em;height:1.55em;border:1.3px solid black;color:black}
+#kim-paper-sheet .exam-option{margin-top:.27em;grid-template-columns:1.55em 1fr}
+#kim-paper-sheet .exam-passage p{text-indent:1.55em;margin:0;text-align:justify;line-height:1.43}
+#kim-paper-sheet .response-line{font:inherit;text-align:left;gap:.5em}
+#kim-paper-sheet .response-line label{font:inherit}
+body[data-view=kim] #kim-paper-sheet .kim-answer-input{border:0;border-bottom:1.2px solid #141414;background:white;border-radius:0;color:#111;font:600 1rem "JetBrains Mono",monospace;letter-spacing:.25em;min-height:36px;padding:5px 8px}
+#kim-paper-sheet .kim-answer-input:focus-visible{background:#f1f5fb;outline:2px solid #446188;outline-offset:2px}
+#kim-paper-sheet .response-line .no-print{flex-basis:100%;gap:6px}
+#kim-paper-sheet .kim-tap-digit{border-radius:5px;font:600 .92rem Inter}
+#kim-paper-sheet #btn-kim-submit,#kim-paper-sheet #btn-kim-to-lobby{background:#1c314d;color:white;box-shadow:none;text-transform:none;letter-spacing:0;border-radius:7px}
+@media(max-width:675px){
+ body[data-view=kim] #app-rail main:has(#kim-exam-workspace:not(.hidden)){padding:0 0 calc(20px + var(--nav-space))}
+ body[data-view=kim] .exam-toolbar{padding:8px 12px;border-radius:0}
+ body[data-view=kim] #kim-paper-sheet.kim-paper{padding:20px 14px;font-size:1rem;margin:0}
+ #kim-paper-sheet .exam-question>div.flex{display:block}
+ #kim-paper-sheet .kim-num-box{float:left;margin-right:10px;width:2em}
+ #kim-paper-sheet .printed-prompt{min-height:1.6em}
+ #kim-paper-sheet .exam-question{scroll-margin-top:155px;margin-top:1.75em}
+ #kim-paper-sheet .exam-passage p{text-align:left;line-height:1.52}
+ #kim-paper-sheet .paper-running{font-size:.77rem;flex-wrap:wrap;gap:4px}
+ #kim-paper-sheet .paper-running span:last-child{display:none}
+ #kim-paper-sheet .paper-start h2{font-size:1.04rem}
+ .paper-instruction{font-size:.9rem}
+ .exam-toolbar-row>div{width:100%;justify-content:space-between}
+ #kim-bar-filled{margin-right:auto}
+ #kim-lobby .paper-title .trainer-label{font-size:.66rem;max-width:72%}
+ #view-kim #kim-lobby .exam-intro p{font-size:.85rem}
+ #view-kim #kim-lobby .exam-mode-picker label{padding:12px}
+ #kim-lobby .exam-mode-picker small{font-size:.79rem}
+ #kim-lobby .trainer-exam-link{padding:0 11px;font-size:.78rem}
+ #kim-lobby h3.text-white{font-size:1.06rem}
+ #kim-lobby #kim-variants-grid .kim-var-btn{padding:14px}
+ #kim-lobby #kim-variants-grid{gap:10px}
+}
+@media print{
+ body[data-view=kim] #kim-paper-sheet.kim-paper{font:400 12pt/1.35 "PT Serif",serif;margin:0!important;padding:0!important}
+ #kim-paper-sheet .kim-answer-input{border:0!important;border-bottom:1px solid black!important}
+ #kim-paper-sheet .exam-question{break-inside:avoid;clear:both}
+ #kim-paper-sheet .exam-question>div.flex{display:flex}
+ #kim-paper-sheet .kim-num-box{float:none;margin:0}
+ #kim-paper-sheet .exam-passage p{text-align:justify}
+ #kim-paper-sheet .exam-question>div>div>div:last-child:not(.response-line){break-inside:auto}
+}
+@media(max-width:675px){
+ body[data-view=kim] .exam-toolbar{padding:8px 10px 5px}
+ body[data-view=kim] .exam-toolbar-row{display:flex;flex-wrap:nowrap;gap:5px}
+ body[data-view=kim] .exam-toolbar-title{width:auto}
+ body[data-view=kim] .exam-toolbar-actions{width:auto;flex-wrap:nowrap;gap:5px;flex:1}
+ body[data-view=kim] #kim-bar-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ body[data-view=kim] .exam-toolbar .exam-tool,body[data-view=kim] .exam-toolbar #btn-kim-submit-top{padding-inline:8px;font-size:.76rem;white-space:nowrap}
+ #kim-bar-timer,#kim-bar-filled{font-size:.76rem;padding-inline:6px}
+ #kim-bar-timer{min-width:0}
+ body[data-view=kim] #kim-map-panel summary{font-size:.79rem}
+ #kim-paper-sheet .exam-question{scroll-margin-top:100px}
+}
+@media(max-width:355px){body[data-view=kim] .exam-toolbar-row:has(#btn-kim-print:not([hidden])) #kim-bar-filled{display:none}}

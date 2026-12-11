@@ -1,21 +1,21 @@
+// Keep this order stable: installed devices store the selected index.
 const editions = [
- // Name, accent, paper, corners, heading, texture, pitch, noise colour.
- ['Классика','#245545','#fbfaf6',16,'Georgia','repeating-radial-gradient(ellipse at 100% 80%,transparent 0 29px,#ffffff20 30px 31px)',392,600],
- ['Газета','#393730','#faf3df',1,'Georgia','repeating-linear-gradient(90deg,transparent 0 64px,#ffffff25 65px 66px)',300,1300],
- ['Самурай','#712d39','#fff5eb',3,'Georgia','linear-gradient(123deg,transparent 69%,#dcaa83 69% 71%,transparent 71% 75%,#ffffff25 75% 76%,transparent 76%)',262,850],
- ['Космос','#392b72','#f5f2ff',22,'monospace','radial-gradient(circle at 25% 30%,#fff 1px,transparent 2px) 0 0/47px 41px',494,450],
- ['Берег моря','#12566b','#edf9f7',32,'Georgia','repeating-radial-gradient(ellipse at 90% 130%,transparent 0 20px,#9cffff45 21px 24px)',330,520],
- ['Гербарий','#38562c','#f5f8eb',10,'Georgia','repeating-linear-gradient(38deg,transparent 0 27px,#dbf1ab35 28px 30px)',349,1050],
- ['Чертёж','#204b78','#f0f7fe',2,'monospace','repeating-linear-gradient(0deg,transparent 0 19px,#ffffff24 20px),repeating-linear-gradient(90deg,transparent 0 19px,#ffffff24 20px)',440,710],
- ['Витраж','#663b74','#fff5fc',12,'Georgia','repeating-conic-gradient(from 25deg at 80% 130%,#ffffff16 0 14deg,transparent 15deg 33deg)',523,580],
- ['Терракота','#85402d','#fff3e8',18,'Georgia','repeating-linear-gradient(155deg,transparent 0 39px,#ffc19140 40px 49px)',294,680],
- ['Полярная ночь','#21485c','#f0f7f9',26,'sans-serif','linear-gradient(122deg,transparent 30%,#57d6a959 55%,#ac8ff477 68%,transparent 85%)',370,390],
- ['Джаз-клуб','#733459','#fbf3eb',9,'Georgia','repeating-linear-gradient(110deg,transparent 0 42px,#f6c47145 42px 45px)',220,440],
- ['Фотолаборатория','#393d52','#eff1f4',4,'monospace','repeating-linear-gradient(90deg,transparent 0 24px,#cbd1ed44 25px 31px) top/100% 8px no-repeat',320,840],
- ['Цитрусовый сад','#805523','#fff8dc',24,'Georgia','radial-gradient(circle at 85% 50%,#ffd66766 0 18%,transparent 18.5%)',480,920],
- ['Оригами','#4f477e','#faf5ff',0,'sans-serif','conic-gradient(from 25deg at 76% 57%,transparent,#ccc1ff50,transparent,#ffffff33,transparent)',380,750],
- ['Маяк','#864338','#fff7ef',6,'Georgia','conic-gradient(from 240deg at 95% 55%,transparent 0 20deg,#fff1ad55 21deg 44deg,transparent 45deg)',250,570],
- ['Кассета','#385377','#f1f3fc',14,'monospace','repeating-linear-gradient(0deg,transparent 0 6px,#ffffff1a 7px 8px)',315,720]
+ ['Классика','#5149df','#ffffff',21,'Manrope','#4540cc','#f5f6fc','Перевал'],
+ ['Газета','#302c24','#fff9e9',1,'PT Serif','#28261f','#eee5cf','Печатная полоса'],
+ ['Самурай','#a3323f','#fffbf4',4,'PT Serif','#501829','#f4e8d9','Тушь и киноварь'],
+ ['Космос','#a89bff','#1a1c38',19,'Manrope','#171737','#0d1024','Тёмная тема'],
+ ['Берег моря','#046886','#ffffff',28,'Manrope','#074963','#e7f6f8','Морской бриз'],
+ ['Гербарий','#256345','#fffef4',14,'Lora','#164739','#ecf1df','Полевой дневник'],
+ ['Чертёж','#1854a0','#f8fcff',3,'JetBrains Mono','#123d83','#dfecfa','Миллиметровка'],
+ ['Витраж','#7a3882','#fffafe',18,'Lora','#361b58','#efe6f9','Цветное стекло'],
+ ['Терракота','#9e4028','#fffaf2',16,'Manrope','#87352c','#f7e7d6','Южный город'],
+ ['Полярная ночь','#76e6d5','#112b3d',10,'Manrope','#09223c','#081a29','Тёмная тема'],
+ ['Джаз-клуб','#853858','#fff8f1',12,'Lora','#492043','#f4e6dd','Виниловая пластинка'],
+ ['Фотолаборатория','#ffa286','#2b232a',4,'JetBrains Mono','#33232b','#19161d','Тёмная тема'],
+ ['Цитрусовый сад','#965200','#fffdf3',34,'Manrope','#764317','#fff2cd','Сочные дольки'],
+ ['Оригами','#6641ad','#fdfaff',4,'Manrope','#553691','#f0ebfd','Бумажные фигуры'],
+ ['Маяк','#284d69','#fffdfa',8,'PT Serif','#183e59','#e9edf0','Судовой журнал'],
+ ['Кассета','#5238b2','#fff8eb',11,'JetBrains Mono','#2c2563','#ebe6f7','Ретро-плеер']
 ];
 const installedMode = matchMedia('(display-mode: standalone)');
 const inApp = () => installedMode.matches || navigator.standalone === true;
@@ -44,8 +44,10 @@ document.body.append(palette);
 const bodyBox=palette.querySelector('#room-body');
 let face, whiskers, prop, ground;
 function themeButton(id){
-  const [name,accent,,radius,,texture]=editions[id];
-  return '<button data-theme="'+id+'" aria-pressed="'+(edition===id)+'"><span class="swatch" style="border-radius:'+radius+'px;background:'+texture+','+accent+'"></span>'+name+'</button>';
+  const [name,accent,paper,radius,font,hero,canvas,subtitle]=editions[id];
+  return `<button data-theme="${id}" aria-pressed="${edition===id}" style="--swatch:${hero};--swatch-font:${font};--tile:${paper};--tile-ink:${accent}">
+    <span class="scene-sample"><img src="./workbook/scenes/${id}.svg" alt=""></span>
+    <strong>${name}</strong><small>${subtitle}</small></button>`;
 }
 function profileName(){try{return localStorage.getItem('orfo-name')||''}catch{return ''}}
 function applyStyle(){
@@ -55,8 +57,13 @@ function applyStyle(){
   whiskers=readIndex('whiskers',moustaches.length);
   prop=readIndex('prop',props.length,face===5?3:0);
   ground=readIndex('ground',grounds.length);
-  const [,accent,paper,round,font,texture]=editions[edition];
-  Object.entries({accent,paper,round:round+'px',font,texture}).forEach(([k,v])=>document.body.style.setProperty('--edition-'+k,v));
+  const [,accent,paper,round,font,hero,canvas]=editions[edition];
+  document.body.style.setProperty('--hero',hero);
+  document.body.style.setProperty('--ground',canvas);
+  document.body.style.setProperty('--scene','url("'+new URL('./workbook/scenes/'+edition+'.svg',document.baseURI).href+'")');
+  document.body.classList.toggle('night',[3,9,11].includes(edition));
+  document.querySelector('meta[name=theme-color]').content=paper;
+  Object.entries({accent,paper,round:round+'px',font}).forEach(([k,v])=>document.body.style.setProperty('--edition-'+k,v));
   document.body.dataset.edition=edition;
   document.body.classList.toggle('styled-edition',edition>0);
   document.querySelectorAll('.site-mark .brand-new').forEach(el=>{el.innerHTML=portrait(face,whiskers,prop,ground)});
@@ -65,6 +72,7 @@ function applyStyle(){
   const panel=document.querySelector('#wardrobe');
   panel.hidden=false;
   panel.innerHTML='<div class="profile-id">'+portrait(face,whiskers,prop,ground)+'<strong></strong></div><button data-room="avatar" class="study-button">Настроить профиль</button> <button class="study-button" data-room="sounds">Звуки интерфейса</button>';
+  if (enabled) panel.insertAdjacentHTML('beforeend',' <button data-room="theme" class="study-button">Тема · '+editions[edition][0]+'</button>');
   panel.querySelector('strong').textContent=profileName()||animals[face];
 }
 function choices(key,title,labels,active){
@@ -164,7 +172,7 @@ function startSiteTour(){
   const previous=currentTab, scrollYBefore=scrollY;
   const steps=[
     ['train','#study-modes','Выбери темп','«Разбор» даёт время подумать. «Спринт» включает таймер. Попробуй нажать «Разбор».'],
-    ['train','#study-filters','Выбери задачу','Нажми «Темы», чтобы увидеть номера от 9 до 21. Можно заниматься только орфографией или пунктуацией.'],
+    ['train',compactFilters.matches?'#study-filters':'#train-topics','Выбери задачу',compactFilters.matches?'Открой список тем и выбери один номер, орфографию или пунктуацию.':'Нажми на номер от 9 до 21 или выбери целый раздел над номерами.'],
     ['theory','a[href*="course=route"]','Открой урок','Эта ссылка открывает Мастерскую в отдельной вкладке. Там можно сравнить примеры и сразу проверить себя.'],
     ['blitz','#blitz-card','Попробуй блиц','Здесь короткие вопросы. Выбери ответ, чтобы увидеть объяснение.'],
     ['profile',inApp()?'#wardrobe':'#study-install-card',inApp()?'Собери свой профиль':'Установи приложение',inApp()?'Здесь можно изменить имя, выбрать героя и настроить его усы. Тема меняется кнопкой рядом с огоньком.':'Эта кнопка добавляет приложение на устройство. После установки открой его с главного экрана.']

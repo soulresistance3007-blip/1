@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#14382f" />
+  <meta name="theme-color" content="#4540cc" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -547,150 +547,53 @@
 <link rel="stylesheet" href="./workbook/fonts.css">
 <link rel="stylesheet" href="./workbook/edition.css">
 <link rel="stylesheet" href="./workbook/study.css">
-<style>
-  /* Keep the host badge clear of the trainer's navigation. */
-  iframe#nl-badge-frame { display: none !important; }
-</style>
+<link rel="stylesheet" href="./workbook/types.css">
+<link rel="stylesheet" href="./workbook/interface.css">
+<link rel="stylesheet" href="./workbook/themes.css">
+<link rel="stylesheet" href="./workbook/paper.css">
+
 </head>
 <body data-view="train" class="antialiased selection:bg-red-500/30 selection:text-white">
 
-  <!-- DESKTOP LEFT SIDEBAR (PC) -->
-  <aside id="site-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 z-40 bg-panel/95 backdrop-blur-md border-r border-slate-800/90 p-4 justify-between">
-    <div class="space-y-5">
-      <!-- Brand -->
-      <div class="flex items-center gap-3 px-1">
-        <button type="button" class="site-mark w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-900 flex items-center justify-center border border-red-400/30 shrink-0 shadow-lg shadow-red-900/40" data-room="avatar" aria-label="Изменить аватар">
-          <span class="font-mono font-extrabold text-sm text-white"><span class="brand-old">9-21</span><span class="brand-new" aria-hidden="true">О.</span></span>
-        </button>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span class="font-black text-base tracking-tight text-white">ОРФО-ЖЕСТЬ</span>
-          </div>
-          <span class="inline-block mt-0.5 px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-red-500/20 text-red-400 border border-red-500/30"><span class="brand-old">СТАТГРАД ∞ · ЕГЭ 2026</span><span class="brand-new">ЕГЭ · РУССКИЙ ЯЗЫК</span></span>
-        </div>
-      </div>
-
-      <!-- Sidebar Rank & XP Card -->
-      <div id="site-sidebar-progress" class="bg-obsidian/80 border border-slate-800 rounded-xl p-3 space-y-2">
-        <div class="flex items-center justify-between text-xs">
-          <span id="sidebar-rank-name" class="font-extrabold text-white truncate">Стажёр</span>
-          <button type="button" hidden data-room="theme" class="palette-trigger" aria-label="Выбрать тему" title="Выбрать тему">◐</button><span class="font-mono font-bold text-amber-400 shrink-0">🔥 <span id="sidebar-streak">0</span></span>
-        </div>
-        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-          <div id="sidebar-xp-bar" class="h-full bg-gradient-to-r from-red-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-          <span id="sidebar-xp-val">0 XP</span>
-          <span id="sidebar-mistakes-val" class="text-red-400">0 ошибок</span>
-        </div>
-      </div>
-
-      <!-- Desktop Nav -->
-      <nav aria-label="Разделы тренажёра" class="space-y-1.5">
-        <button data-tab="train" aria-current="page" type="button" class="side-nav-btn tap-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold border bg-red-600/15 border-red-500/50 text-white">
-          <span class="nav-symbol icon-pencil-line" aria-hidden="true"></span><span>Штурм</span>
-        </button>
-        <button data-tab="kim" type="button" class="side-nav-btn tap-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold border border-transparent text-slate-400 hover:bg-obsidian/60 hover:text-slate-200">
-          <span class="nav-symbol icon-files" aria-hidden="true"></span><span>КИМ</span>
-        </button>
-        <button data-tab="blitz" type="button" class="side-nav-btn tap-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold border border-transparent text-slate-400 hover:bg-obsidian/60 hover:text-slate-200">
-          <span class="nav-symbol icon-zap" aria-hidden="true"></span><span>Блиц</span>
-        </button>
-        <button data-tab="theory" type="button" class="side-nav-btn tap-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold border border-transparent text-slate-400 hover:bg-obsidian/60 hover:text-slate-200">
-          <span class="nav-symbol icon-book-open" aria-hidden="true"></span><span>Правила</span>
-        </button>
-        <button data-tab="profile" type="button" class="side-nav-btn tap-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold border border-transparent text-slate-400 hover:bg-obsidian/60 hover:text-slate-200">
-          <span class="nav-symbol icon-chart-no-axes-column" aria-hidden="true"></span><span>Прогресс</span>
-        </button>
-      </nav>
-    </div>
-
-    <!-- Keyboard Shortcuts + Sound -->
-    <div class="space-y-2.5">
-      <div id="site-keyboard" class="bg-obsidian/70 border border-slate-800/90 rounded-xl p-3 space-y-1.5 text-[11px] text-slate-400">
-        <div class="font-bold text-slate-300 text-xs mb-1">Горячие клавиши</div>
-        <div class="flex justify-between"><span>Выбор ответа</span><span class="kbd-key">1–9</span></div>
-        <div class="flex justify-between"><span>Проверить / Далее</span><span class="kbd-key">Enter</span></div>
-        <div class="flex justify-between"><span>Сбросить выбор</span><span class="kbd-key">Esc</span></div>
-        <div class="flex justify-between"><span>Открыть правило</span><span class="kbd-key">R</span></div>
-      </div>
-      <button id="btn-sound-toggle-pc" type="button" class="tap-btn w-full py-2 px-3 rounded-xl bg-obsidian border border-slate-800 hover:border-slate-600 text-xs font-bold text-slate-300 flex items-center justify-between">
-        <span>Звуковые эффекты</span>
-        <span id="sound-icon-pc">🔊</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- MOBILE TOP HEADER -->
-  <header id="site-mobile-top" class="lg:hidden sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button type="button" class="site-mark w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-rose-900 flex items-center justify-center border border-red-400/30 shrink-0 shadow-lg shadow-red-900/30" data-room="avatar" aria-label="Изменить аватар">
-          <span class="font-mono font-extrabold text-sm text-white"><span class="brand-old">9-21</span><span class="brand-new" aria-hidden="true">О.</span></span>
-        </button>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <div class="font-black text-sm sm:text-base tracking-tight text-white truncate">ОРФО-ЖЕСТЬ</div>
-            <span class="mobile-brand-badge px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded bg-red-500/20 text-red-400 border border-red-500/30 shrink-0">СТАТГРАД ∞</span>
-          </div>
-          <p id="header-rank-line" class="text-[11px] text-slate-400 truncate">Ранг: Стажёр · 0 XP</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-panel border border-slate-800 text-xs font-mono font-bold text-amber-400" title="Серия верных подряд">
-          <span>🔥</span><span id="header-streak">0</span>
-        </div>
-        <button type="button" hidden data-room="theme" class="palette-trigger" aria-label="Выбрать тему" title="Выбрать тему">◐</button><button id="btn-sound-toggle" type="button" class="tap-btn w-9 h-9 rounded-lg bg-panel border border-slate-800 flex items-center justify-center text-slate-300 hover:border-slate-600" aria-label="Звук">
-          <span id="sound-icon">🔊</span>
-        </button>
-      </div>
-    </div>
+  <header id="site-mobile-top" class="no-print">
+   <div class="top-rail">
+    <button type="button" class="wordmark" data-tab="train" aria-label="Орфо-жесть, на главную">
+     <img src="./studio/mark-192.png" width="38" height="38" alt="">
+     <span>Орфо<span>-жесть</span></span></button>
+    <nav id="top-tabs" aria-label="Разделы тренажёра"><button data-tab="train" class="side-nav-btn" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg><span>Штурм</span></button><button data-tab="kim" class="side-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-files"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /> <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" /> <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" /> </svg><span>КИМ</span></button><button data-tab="blitz" class="side-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-zap"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /> </svg><span>Блиц</span></button><button data-tab="theory" class="side-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-book-open"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg><span>Правила</span></button><button data-tab="profile" class="side-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-chart-no-axes-column"><path d="M5 21v-6" /> <path d="M12 21V3" /> <path d="M19 21V9" /> </svg><span>Прогресс</span></button></nav>
+    <div class="utilities"><span class="streak-meter" title="Верных ответов подряд"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-flame"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /> </svg><strong id="header-streak">0</strong></span>
+     <button type="button" hidden data-room="theme" class="palette-trigger" aria-label="Выбрать тему" title="Выбрать тему"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-palette"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></button>
+     <button type="button" id="btn-sound-toggle" aria-label="Звуковые эффекты"><span id="sound-icon"></span></button>
+     <button type="button" class="site-mark" data-room="avatar" aria-label="Изменить аватар"><span class="brand-new"></span></button>
+     <span hidden id="header-rank-line"></span></div>
+   </div>
   </header>
-
-  <!-- MAIN CONTENT WRAPPER -->
-  <div class="lg:pl-64">
+  <div id="app-rail">
   <main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-3 lg:pt-6 pb-8">
 
     <!-- ==================== TAB 1: TRAINER (ШТУРМ) ==================== -->
-    <section id="view-train" class="xl:grid xl:grid-cols-12 xl:gap-5 xl:items-start space-y-3.5 xl:space-y-0">
-      <div class="xl:col-span-8 space-y-3.5">
-      <!-- Quick launch KIM Exam Simulation banner -->
+    <section id="view-train">
       <div class="trainer-heading">
-        <div>
-          <div class="trainer-label">ЕГЭ по русскому · 9–21</div>
-          <h1>Штурм</h1>
-        </div><button id="site-help" type="button" aria-label="Инструкция по сайту">?</button>
+        <div class="trainer-label">Русский язык <i></i> ЕГЭ 9–21</div>
+        <div class="hero-name"><h1>Штурм</h1><button id="site-help" type="button" aria-label="Инструкция по сайту">?</button></div>
+        <div id="study-modes" role="group" aria-label="Режим тренировки"><button type="button" class="mode-btn" data-mode="classic" title="Без таймера, с разбором решения"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-notebook-pen"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg><span>Разбор</span></button><button type="button" class="mode-btn" data-mode="sprint" title="45 секунд на задание, 3 жизни"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-timer"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /> </svg><span>Спринт</span></button><button type="button" class="mode-btn" data-mode="mistakes" title="Повторить задания из банка ошибок"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-bookmark"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /> </svg><span>Ошибки</span><small id="mistakes-badge-sub"></small></button></div>
       </div>
-
-      <div class="training-tools">
-      <div id="study-modes" class="grid grid-cols-3 gap-2" role="group" aria-label="Режим тренировки">
-        <button data-mode="classic" type="button" class="mode-btn tap-btn py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-0.5 bg-red-600/20 border-red-500 text-white">
-          <span>Разбор</span>
-          <span class="text-[10px] font-normal text-red-200/80">без таймера</span>
-        </button>
-        <button data-mode="sprint" type="button" class="mode-btn tap-btn py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-0.5 bg-panel border-slate-800 text-slate-300">
-          <span>Спринт</span>
-          <span class="text-[10px] font-normal text-slate-400">45 с · 3 жизни</span>
-        </button>
-        <button data-mode="mistakes" type="button" class="mode-btn tap-btn py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-0.5 bg-panel border-slate-800 text-slate-300">
-          <span>Ошибки</span>
-          <span id="mistakes-badge-sub" class="text-[10px] font-normal text-slate-400">0 в банке</span>
-        </button>
-      </div>
-
-      <fieldset id="difficulty-picker"><legend>Сложность</legend>
-        <button type="button" class="study-button" data-level="expert" aria-pressed="true">Сложнейшая</button>
-        <button type="button" class="study-button" data-level="ordinary" aria-pressed="false">Обычная</button>
-      </fieldset>
-      </div>
+      <div class="arena">
+      <div id="mobile-mode-dock"></div>
+      <div class="filter-bar">
+      <details id="difficulty-picker">
+       <summary><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-chart-no-axes-column"><path d="M5 21v-6" /> <path d="M12 21V3" /> <path d="M19 21V9" /> </svg><span>Сложнейшая</span><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-chevron-down"><path d="m6 9 6 6 6-6" /> </svg></summary>
+       <div><button type="button" data-level="expert" aria-pressed="true">Сложнейшая</button>
+        <button type="button" data-level="ordinary" aria-pressed="false">Обычная</button></div>
+      </details>
       <div id="study-filters" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Темы тренировки">
         <button data-task="mix" type="button" class="task-pill tap-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold border bg-red-600 border-red-500 text-white">Все</button>
         <button data-task="mix_orfo" type="button" class="task-pill tap-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold border bg-panel border-slate-800 text-slate-300">Орфография</button>
         <button data-task="mix_punkt" type="button" class="task-pill tap-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold border bg-panel border-slate-800 text-slate-300">Пунктуация</button>
         <button id="btn-train-topics" type="button" aria-expanded="false" aria-controls="train-topics" class="tap-btn trainer-exam-link">Темы <span aria-hidden="true">⌄</span></button>
       </div>
-      <div id="train-topics" class="hidden flex flex-wrap gap-1.5">
+      </div>
+      <div id="train-topics" aria-label="Номер задания" role="group" class="hidden flex flex-wrap gap-1.5">
         <button data-task="9" type="button" class="task-pill tap-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold border bg-panel border-slate-800 text-slate-300">№9 Корни</button>
         <button data-task="10" type="button" class="task-pill tap-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold border bg-panel border-slate-800 text-slate-300">№10 Приставки</button>
         <button data-task="11" type="button" class="task-pill tap-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold border bg-panel border-slate-800 text-slate-300">№11 Суффиксы</button>
@@ -729,7 +632,7 @@
       </div>
 
       <!-- DESKTOP RIGHT SIDEBAR: LIVE TASK MENTOR & TRAP RADAR -->
-      <aside id="desktop-mentor-panel" class="hidden xl:block xl:col-span-4 sticky top-6 space-y-3.5"></aside>
+      <aside id="desktop-mentor-panel" class="space-y-3.5"></aside>
     </section>
 
     <!-- ==================== TAB 1B: KIM EXAM SIMULATION (PDF-ФОРМАТ ЕГЭ) ==================== -->
@@ -737,9 +640,9 @@
       <!-- Variant Selector Lobby -->
       <div id="kim-lobby" class="space-y-4">
         <div class="exam-intro">
-          <div class="trainer-label">ЕГЭ по русскому · 9–21</div>
+          <div class="paper-title"><div class="trainer-label">Тренировочная работа &nbsp; / &nbsp; Русский язык</div><div class="kim-barcode" aria-hidden="true"></div></div>
           <h2>Пробный КИМ</h2>
-          <p>13 заданий высшего уровня. Варианты 1–10 закреплены. В случайный КИМ попадут только новые задания.</p>
+          <p>Задания 9–21 · 13 баллов · Повышенная сложность</p>
           <fieldset class="exam-mode-picker">
             <legend>Режим работы</legend>
             <label>
@@ -778,7 +681,7 @@
             </div>
           </div>
           <details id="kim-map-panel" class="exam-map-panel">
-            <summary>Навигация по заданиям</summary>
+            <summary>Перейти к заданию</summary>
             <div id="kim-task-map" class="exam-map" role="group" aria-label="Перейти к заданию"></div>
           </details>
         </div>
@@ -976,7 +879,7 @@
       <div class="bg-panel border border-slate-800 rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <div class="text-[11px] font-mono uppercase tracking-wider text-red-400 font-bold">Онлайн-школа · Ранг</div>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-red-400 font-bold">Текущий ранг</div>
             <h2 id="profile-rank-name" class="text-xl font-black text-white mt-0.5">Стажёр</h2>
           </div>
           <div class="text-right">
@@ -990,7 +893,7 @@
         <div class="grid grid-cols-3 gap-2 pt-1">
           <div class="bg-obsidian/70 border border-slate-800/80 rounded-xl p-2.5 text-center">
             <div id="stat-solved" class="font-mono text-lg font-black text-white">0</div>
-            <div class="text-[10px] text-slate-400">Решено КИМ</div>
+            <div class="text-[10px] text-slate-400">Решено заданий</div>
           </div>
           <div class="bg-obsidian/70 border border-slate-800/80 rounded-xl p-2.5 text-center">
             <div id="stat-accuracy" class="font-mono text-lg font-black text-emerald-400">0%</div>
@@ -4098,23 +4001,15 @@
       const { current, pct } = getRankInfo(state.xp);
       document.getElementById('header-rank-line').textContent = `Ранг: ${current.name} · ${state.xp} XP`;
       document.getElementById('header-streak').textContent = state.streak;
-      for (const icon of document.querySelectorAll('#sound-icon, #sound-icon-pc')) {
+      for (const icon of document.querySelectorAll('#sound-icon')) {
         icon.textContent = '';
         icon.className = state.soundEnabled ? 'icon-volume-2' : 'icon-volume-x';
         const button = icon.closest('button');
         button.setAttribute('aria-label', 'Звуковые эффекты');
         button.setAttribute('aria-pressed', state.soundEnabled);
       }
-      document.getElementById('mistakes-badge-sub').textContent = `${state.mistakeQueue.length} в банке`;
-      const sr = document.getElementById('sidebar-rank-name');
-      if (sr) {
-        sr.textContent = current.name;
-        document.getElementById('sidebar-streak').textContent = state.streak;
-        document.getElementById('sidebar-xp-bar').style.width = `${pct}%`;
-        document.getElementById('sidebar-xp-val').textContent = `${state.xp} XP`;
-        document.getElementById('sidebar-mistakes-val').textContent = `${state.mistakeQueue.length} ошибок`;
-        
-      }
+      document.getElementById('mistakes-badge-sub').textContent = state.mistakeQueue.length || "";
+      if(currentTask) renderDesktopMentor();
     }
 
     function renderDesktopMentor() {
@@ -4122,51 +4017,31 @@
       if (!box) return;
       if (!currentTask) { box.replaceChildren(); return; }
       const num = currentTask.num;
-      const stat = state.taskStats[num] || { ok: 0, total: 0 };
-      const acc = stat.total > 0 ? Math.round((stat.ok / stat.total) * 100) : 0;
+      const marker=[num,state.xp,state.streak, ...Object.values(state.taskStats).map(s=>s.ok+'/'+s.total)].join('|');
+      if (box.firstElementChild && box.dataset.marker===marker) return;
+      box.dataset.marker=marker;
       const guide = FULL_GUIDES[num];
-      const relEtym = ETYMOLOGY_LIST.filter(e => e.task === num).slice(0, 2);
-      const relFun = relEtym.length === 0 ? FUN_MNEMONICS.filter(f => f.task === num).slice(0, 2) : [];
-
-      box.innerHTML = `
-        <div class="bg-panel border border-slate-800/90 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-red-400 font-extrabold">Точность · №${num}</span>
-            <span class="text-xs font-mono text-slate-400">${stat.ok}/${stat.total} (${acc}%)</span>
-          </div>
-          <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden">
-            <div class="h-full ${acc >= 80 ? 'bg-emerald-500' : acc >= 50 ? 'bg-amber-500' : 'bg-red-500'}" style="width: ${acc}%"></div>
-          </div>
-          <div class="text-xs text-slate-300 leading-relaxed space-y-1.5 pt-1">
-            <div class="font-bold text-amber-400">${guide.sections[0].head}</div>
-            <p class="text-slate-400">${guide.sections[0].items[0]}</p>
-          </div>
-          <button id="btn-mentor-full-rule" type="button" class="tap-btn w-full py-2 rounded-xl bg-obsidian border border-slate-700 hover:border-red-500 text-xs font-bold text-slate-200">
-            Открыть все правила №${num} →
-          </button>
-          <a target="_blank" rel="noopener" class="icon-graduation-cap" href="./index.html?course=route&lesson=${num}">Перейти к уроку №${num}</a>
-        </div>
-        ${relEtym.length ? `
-          <div class="bg-panel border border-violet-500/30 rounded-2xl p-4 space-y-2.5">
-            <div class="text-xs font-extrabold text-violet-300">Этимология для №${num}</div>
-            ${relEtym.map(e => `
-              <div class="text-xs text-slate-300 leading-relaxed">
-                <strong class="text-emerald-400">${e.word}:</strong> ${e.origin}
-              </div>
-            `).join('')}
-          </div>
-        ` : (relFun.length ? `
-          <div class="bg-panel border border-amber-500/30 rounded-2xl p-4 space-y-2.5">
-            <div class="text-xs font-extrabold text-amber-300">🎪 Запоминалка для №${num}</div>
-            ${relFun.map(f => `
-              <div class="text-xs text-slate-200 leading-relaxed space-y-1">
-                <div class="font-bold text-white">${f.title}</div>
-                <blockquote class="mnemonic-quote">«${f.rhyme}»</blockquote>
-              </div>
-            `).join('')}
-          </div>
-        ` : '')}
-      `;
+      const {current,next,pct}=getRankInfo(state.xp);
+      const total=Object.values(state.taskStats).reduce((s,a)=>s+a.total,0);
+      const correct=Object.values(state.taskStats).reduce((s,a)=>s+a.ok,0);
+      const accuracy=total?Math.round(correct*100/total):0;
+      box.innerHTML=`
+       <div class="score-box">
+        <div class="widget-title">Мой прогресс <button class="go-stats" type="button" aria-label="Вся статистика"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-arrow-up-right"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></button></div>
+        <div class="progress-grid"><div class="donut" style="--score:${accuracy}%"><strong>${accuracy}%</strong><small>точность</small></div>
+        <div class="score-breakdown"><div>Решено <b>${total}</b></div><div>Верно <b>${correct}</b></div><div>Серия <b>${state.streak}</b></div></div></div>
+        <div class="rank-box"><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-award"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /> </svg>${current.name}</span><span>${state.xp} ${next?'/ '+next.min:''} XP</span></div>
+        <div class="rank-line"><i style="width:${pct}%"></i></div>
+       </div>
+       <div class="idea-box">
+        <div class="widget-title"><span class="idea-icon"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-lightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg></span>Подсказка</div>
+        <h4>${guide.sections[0].head}</h4><p>${guide.sections[0].items[0]}</p>
+        <button id="btn-mentor-full-rule" type="button">Все правила №${num} <svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
+        <a target="_blank" rel="noopener" href="./index.html?course=route&lesson=${num}"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg> К уроку №${num} <svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-arrow-up-right"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+       </div>
+       <details class="shortcuts"><summary><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-keyboard"><path d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" height="16" x="2" y="4" rx="2" /> </svg> Горячие клавиши <svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-chevron-down"><path d="m6 9 6 6 6-6" /> </svg></summary>
+       <p>Выбор ответа <kbd>1–9</kbd></p><p>Проверить / далее <kbd>Enter</kbd></p><p>Сбросить выбор <kbd>Esc</kbd></p><p>Правило <kbd>R</kbd></p></details>`;
+      box.querySelector('.go-stats').onclick=()=>switchTab('profile');
       document.getElementById('btn-mentor-full-rule').addEventListener('click', () => {
         playTone('tap');
         activeTheorySub = 'rules';
@@ -4228,6 +4103,7 @@
       syncTrainingButtons();
       const picker = document.getElementById('difficulty-picker');
       picker.hidden = trainMode === 'mistakes';
+      picker.querySelector('summary span').textContent = exerciseLevel==='expert'?'Сложнейшая':'Обычная';
       picker.querySelectorAll('[data-level]').forEach(button => button.setAttribute('aria-pressed',button.dataset.level === exerciseLevel));
     }
     function availableNumbers() {
@@ -4415,7 +4291,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="question-name"><span>№ ${currentTask.num}</span>
             <strong>${topicNames[currentTask.num-9]}</strong></div><div>
-            <button id="btn-quick-rule" type="button" class="tap-btn px-2 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-slate-300">Правило</button>
+            <button id="btn-quick-rule" type="button" class="tap-btn px-2 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-slate-300"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-book-open"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg>Правило</button>
           </div>
 
         </div>
@@ -4425,7 +4301,7 @@
       if (currentTask.sentence) {
         html += `
           <div class="p-3.5 rounded-xl bg-obsidian border border-slate-700/80 text-sm sm:text-base leading-relaxed text-slate-100 font-medium">
-            ${currentTask.id?.startsWith('analysis-') ? analysisParagraphs(currentTask) : formatTaskText(currentTask.sentence)}
+            ${currentTask.id?.startsWith('analysis-') ? '<div class="analysis-passage">'+examPassage(currentTask,true)+'</div>' : formatTaskText(currentTask.sentence)}
           </div>
         `;
       }
@@ -4512,15 +4388,15 @@
           `;
         }
         html += `
-          <div class="answer-pad pt-1 space-y-2.5">
+          <div class="answer-pad pt-1 space-y-2.5 ${currentTask.sentence?'marked-answer':'row-answer'}">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-400 font-medium">Выбери цифры</span>
-              <span class="font-mono font-extrabold text-amber-400">Ответ · ${userAnsStr || '—'}</span>
+              <span class="text-slate-400 font-medium">Твой ответ</span>
+              <span class="font-mono font-extrabold text-amber-400">${userAnsStr || '—'}</span>
             </div>
             <div class="grid gap-2" style="grid-template-columns: repeat(${currentTask.maxDigit}, minmax(0, 1fr));">${digitsHtml}</div>
             <div class="grid grid-cols-3 gap-2 pt-1">
-              <button id="btn-clear-digits" type="button" class="tap-btn py-3.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-bold text-slate-300">Сброс</button>
-              <button id="btn-check-task" type="button" class="tap-btn col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white font-extrabold text-sm shadow-lg shadow-red-900/40">Проверить ответ</button>
+              <button id="btn-clear-digits" type="button" class="tap-btn py-3.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-bold text-slate-300"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg>Сброс</button>
+              <button id="btn-check-task" type="button" class="tap-btn col-span-2 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white font-extrabold text-sm shadow-lg shadow-red-900/40">Проверить ответ<svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-arrow-right"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
             </div>
           </div>
         `;
@@ -5837,6 +5713,17 @@
       finally { openingKim=false; }
     }
 
+    const analysisBreaks = [
+      4,4,4,4,5,3,4,4,3,5,4,4,3,5,4,4,4,4,3,3,
+      4,3,3,4,3,4,4,3,2,4,4,3,4,3,3,4,4,4,4,3,
+      4,4,4,4,4,3,4,4,3,4,4,4,4,4,3,3,4,4,3,4
+    ];
+    function examPassage(task,interactive=false) {
+      const split=analysisBreaks[Number(task.id.slice(9))] || Math.floor(task.rows.length/2);
+      return '<div class="exam-passage">'+[task.rows.slice(0,split), task.rows.slice(split)]
+        .map(rows=>'<p>'+rows.map(r=>(interactive?'<b>('+r.n+')</b> ':'('+r.n+')')+formatKimPdfText(r.text.trim())).join(' ')+'</p>').join('')+'</div>';
+    }
+
     function formatKimPdfText(str) {
       let html = str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -5889,23 +5776,10 @@
       const v = activeKimVariant;
 
       let html = `
-        <!-- Official FIPI / StatGrad PDF Header -->
-        <div class="border-b-2 border-black pb-4 space-y-3">
-          <div class="flex items-start justify-between gap-3">
-            <div class="text-[11px] sm:text-xs font-sans uppercase tracking-wider text-slate-600">
-              Тренировочная работа в формате ЕГЭ<br/>
-              <span class="font-mono font-bold text-black">КИМ № ${escapeHtml(v.kimCode)}</span>
-            </div>
-            <div class="kim-barcode shrink-0" aria-hidden="true"></div>
-          </div>
-          <div class="text-center space-y-1">
-            <div class="text-xs sm:text-sm uppercase tracking-widest font-bold">Единый государственный экзамен по РУССКОМУ ЯЗЫКУ</div>
-            <div class="text-xs font-sans text-slate-600">${v.mode === 'exam' ? 'Экзамен · 30 минут' : 'Практика · без лимита'}</div>
-            <div class="text-lg sm:text-xl font-bold">${escapeHtml(v.label)} · Задания 9–21</div>
-          </div>
-          <div class="border border-black p-2.5 sm:p-3 text-xs sm:text-sm leading-snug bg-slate-50">
-            <strong>Инструкция:</strong> Ответом к заданиям 9–21 является последовательность цифр. Запишите ответы в поля «Ответ:» без пробелов, запятых и повторов. Цифры можно записывать в любом порядке.
-          </div>
+        <div class="paper-start">
+          <div class="paper-running"><span>Русский язык. Задания 9–21</span><span>${escapeHtml(v.label)}</span><span>КИМ ${escapeHtml(v.kimCode)}</span></div>
+          <h2>Тренировочная работа по РУССКОМУ ЯЗЫКУ</h2>
+          <div class="paper-instruction">Ответами к заданиям 9–21 являются последовательности цифр. Запишите ответы в поля для ответов без пробелов, запятых и других дополнительных символов.</div>
         </div>
       `;
 
@@ -5919,11 +5793,11 @@
           <div class="flex items-start gap-3">
             <div class="kim-num-box">${t.num}</div>
             <div class="flex-1 min-w-0 space-y-2.5 text-[15px] sm:text-base leading-relaxed">
-              <div id="kim-task-title-${t.num}" class="font-bold">${escapeHtml(t.prompt)}</div>
+              <div id="kim-task-title-${t.num}" class="printed-prompt">${escapeHtml(t.prompt)}</div>
         `;
 
         if (t.sentence) {
-          html += `<div class="pl-1 text-[15px] sm:text-base leading-relaxed">${t.id?.startsWith('analysis-') ? analysisParagraphs(t) : formatKimPdfText(t.sentence)}</div>`;
+          html += `<div class="pl-1 text-[15px] sm:text-base leading-relaxed">${t.id?.startsWith('analysis-') ? examPassage(t) : formatKimPdfText(t.sentence)}</div>`;
         } else {
           html += `<div class="space-y-1.5 pl-1">`;
           t.rows.forEach(r => {
@@ -5934,11 +5808,10 @@
 
         // Answer Line (Exact PDF style!)
         html += `
-              <div class="pt-2 flex flex-wrap items-center gap-2.5 font-sans">
+              <div class="response-line pt-2 flex flex-wrap items-center gap-2.5 font-sans">
                 <label for="kim-answer-${t.num}" class="font-serif font-bold text-sm sm:text-base">Ответ:</label>
                 <input id="kim-answer-${t.num}" aria-label="Ответ на задание ${t.num}" type="text" inputmode="numeric" autocomplete="off" maxlength="10" data-kim-num="${t.num}" value="${escapeHtml(userVal)}"
                   ${v.checked ? 'disabled' : ''}
-                  placeholder="цифры..."
                   class="kim-answer-input ${v.checked ? (isOk ? '!bg-emerald-50 !border-emerald-700 !text-emerald-900' : '!bg-red-50 !border-red-700 !text-red-900') : ''}" />
                 ${!v.checked && v.mode === 'practice' ? `
                   <div class="no-print flex items-center gap-1 flex-wrap">
@@ -5977,7 +5850,7 @@
         html += `
           <div class="no-print pt-6 border-t-2 border-black font-sans">
             <button id="btn-kim-submit" type="button" class="tap-btn w-full py-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-black text-sm sm:text-base tracking-wide shadow-lg">
-              ЗАВЕРШИТЬ ЭКЗАМЕН И ПРОВЕРИТЬ КИМ
+              Завершить работу и проверить ответы
             </button>
           </div>
         `;
@@ -6242,6 +6115,7 @@
       }
       currentTab = tab;
       document.body.dataset.view = tab;
+      document.getElementById('difficulty-picker').open=false;
       ['train', 'kim', 'blitz', 'theory', 'profile'].forEach(t => {
         const view = document.getElementById(`view-${t}`);
         view.hidden = t !== tab;
@@ -7877,7 +7751,9 @@
       renderTheoryUI();
       document.getElementById('difficulty-picker').addEventListener('click',event=>{
         const level=event.target.closest('button')?.dataset.level;
-        if(!level||level===exerciseLevel)return;
+        if(!level)return;
+        document.getElementById('difficulty-picker').open=false;
+        if(level===exerciseLevel)return;
         exerciseLevel=level;
         try{localStorage.setItem('orfo-exercise-level',level)}catch{}
         setTrainMode(trainMode);
@@ -7929,19 +7805,9 @@
         window.print();
       });
 
-      document.querySelectorAll('.nav-btn, .side-nav-btn').forEach(btn => {
+      document.querySelectorAll('.nav-btn, .side-nav-btn, .wordmark').forEach(btn => {
         btn.addEventListener('click', () => { playTone('nav'); switchTab(btn.dataset.tab); });
       });
-      const pcSoundBtn = document.getElementById('btn-sound-toggle-pc');
-      if (pcSoundBtn) {
-        pcSoundBtn.addEventListener('click', () => {
-          state.soundEnabled = !state.soundEnabled;
-          saveState(); updateHeader();
-          if (state.soundEnabled) playTone('tap');
-          showToast(state.soundEnabled ? 'Звук включён 🔊' : 'Звук выключен 🔇');
-        });
-      }
-
       document.getElementById('btn-export-sync').addEventListener('click', copyProgressCode);
       document.getElementById('btn-toggle-import').addEventListener('click', () => {
         playTone('tap');
@@ -8004,6 +7870,12 @@
           playTone('tap');
           setTrainMode(btn.dataset.mode);
         });
+      });
+      document.addEventListener('click', e=>{
+        if(!e.target.closest('#difficulty-picker'))document.getElementById('difficulty-picker').open=false;
+      });
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape')document.getElementById('difficulty-picker').open=false;
       });
       document.getElementById('btn-train-topics').addEventListener('click', (e) => {
         setTopicPicker(e.currentTarget.getAttribute('aria-expanded') === 'false');
@@ -8183,6 +8055,6 @@
 <script src="./expert/engine.js"></script>
 <script src="./workbook/units.js"></script>
 <script src="./workbook/seminars.js"></script>
-<script src="./workbook/study.js"></script>
-<script src="./workbook/edition.js"></script></body>
+<script src="./workbook/study.js?v=atlas"></script>
+<script src="./workbook/edition.js?v=atlas"></script></body>
 </html>
