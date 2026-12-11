@@ -1,0 +1,11 @@
+Source: freedesktop sound theme 0.8
+https://deb.debian.org/debian/pool/main/s/sound-theme-freedesktop/sound-theme-freedesktop_0.8.orig.tar.bz2
+Adaptations for Орфо-жесть: mono conversion, filtering, fades, level adjustment, PCM encoding.
+
+tap.wav — “audio-volume-change”, Lucas McCallister. CC BY-SA 3.0.
+nav.wav and err.wav — “device-added” and “device-removed”, Ivica Bukvic, Borealis. CC BY-SA 3.0.
+These adaptations are distributed under https://creativecommons.org/licenses/by-sa/3.0/
+
+ok.wav — “complete”, Dr. Richard Boulanger et al., Berklee44v11.
+https://archive.org/details/Berklee44v11
+Distributed under https://creativecommons.org/licenses/by/3.0/

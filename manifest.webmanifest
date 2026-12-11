@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "ОРФО-ЖЕСТЬ · Тренажёр ЕГЭ",
+  "short_name": "ОРФО-ЖЕСТЬ",
+  "lang": "ru",
+  "description": "Тренажёр русского языка для заданий ЕГЭ 9–21.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#19382f",
+  "background_color": "#f1f3ed",
+  "icons": [
+    {
+      "src": "./studio/mark-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./studio/mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

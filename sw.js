@@ -1,0 +1,44 @@
+const prefix = 'orfo-shell-v1-';
+const cacheName = prefix + 'atelier-2';
+const scope = new URL(self.registration.scope);
+const home = new URL('index.html', scope).href;
+const assets = ["workbook/fonts/ui.woff", "workbook/fonts/inter-latin.woff2", "workbook/fonts/lora-cyrillic.woff2", "workbook/fonts/inter-cyrillic.woff2", "workbook/fonts/lora-latin.woff2", "workbook/fonts.css", "workbook/study.css", "workbook/study.js", "workbook/seminars.js",
+  'manifest.webmanifest','workbook/edition.css','workbook/edition.js','workbook/units.js',...['texts','rows','passages','syntax','cases','engine'].map(file=>'expert/'+file+'.js'),...Array.from({length:6},(_,i)=>'studio/characters/face-'+i+'.webp'),
+  ...[32,180,192,512].map(size=>'studio/mark-'+size+'.png'),
+  ...['tap','nav','ok','err'].map(action=>'workbook/sounds/'+action+'.wav')]
+  .map(path => new URL(path, scope).href);
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll([home, ...assets].map(url => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== scope.origin) return;
+  const asset = url.origin + url.pathname;
+  if (request.mode === 'navigate' && (url.pathname === scope.pathname || asset === home)) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.status < 500) return response;
+      } catch { /* Recover the preloaded app when the network is unavailable. */ }
+      return (await caches.open(cacheName)).match(home);
+    })());
+  } else if (assets.includes(url.href)) {
+    event.respondWith((async () => (await (await caches.open(cacheName)).match(asset)) || fetch(request))());
+  }
+});

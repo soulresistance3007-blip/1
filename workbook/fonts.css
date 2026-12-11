@@ -1,0 +1,23 @@
+@font-face{font-family:Inter;font-weight:400 900;font-display:swap;src:url(./fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-03FF,U+2000-2115,U+2117-FFFF}
+@font-face{font-family:Inter;font-weight:400 900;font-display:swap;src:url(./fonts/inter-cyrillic.woff2) format("woff2");unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Lora;font-weight:400 700;font-display:swap;src:url(./fonts/lora-latin.woff2) format("woff2");unicode-range:U+0000-03FF,U+2000-2115,U+2117-FFFF}
+@font-face{font-family:Lora;font-weight:400 700;font-display:swap;src:url(./fonts/lora-cyrillic.woff2) format("woff2");unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Lucide;src:url(./fonts/ui.woff) format("woff");font-display:block}
+.icon-pencil-line::before{content:"\e4f0"}
+.icon-files::before{content:"\e0cf"}
+.icon-zap::before{content:"\e1b4"}
+.icon-book-open::before{content:"\e05f"}
+.icon-chart-no-axes-column::before{content:"\e068"}
+.icon-timer::before{content:"\e1e0"}
+.icon-bookmark-check::before{content:"\e51f"}
+.icon-layers::before{content:"\e529"}
+.icon-list-filter::before{content:"\e460"}
+.icon-arrow-right::before{content:"\e049"}
+.icon-graduation-cap::before{content:"\e234"}
+.icon-volume-2::before{content:"\e1ab"}
+.icon-volume-x::before{content:"\e1ac"}
+.icon-rotate-ccw::before{content:"\e148"}
+.icon-keyboard::before{content:"\e284"}
+.icon-circle-check::before{content:"\e226"}
+.icon-circle-help::before{content:"\e082"}
+.icon-chevron-down::before{content:"\e06d"}
