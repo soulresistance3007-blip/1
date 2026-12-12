@@ -4,7 +4,8 @@ body.styled-edition[data-edition]:not([data-view=kim]){
  --study-line:color-mix(in srgb,var(--accent) 20%,var(--study-paper));--study-ink:color-mix(in srgb,var(--accent) 32%,#10131d);--study-muted:color-mix(in srgb,var(--accent) 45%,#55596a);
  --lift:0 5px 15px color-mix(in srgb,var(--accent) 6%,transparent)
 }
-body.styled-edition.night[data-edition]:not([data-view=kim]){
+body.styled-edition.night[data-edition]:not([data-view=kim]),
+body.night[data-view=kim] #site-mobile-nav{
  --study-muted:#c2c8dc;--study-ink:#f3f5ff;--study-line:color-mix(in srgb,var(--accent) 31%,var(--panel));--tint:color-mix(in srgb,var(--accent) 15%,var(--panel));--control:var(--accent);--on-accent:#15172c;--lift:none;color-scheme:dark
 }
 body[data-view] #app-rail #view-train .trainer-heading{grid-template-rows:auto auto auto}
@@ -147,3 +148,9 @@ body.night #view-train #study-filters .task-pill[aria-pressed=true]{color:var(--
 }
 #app-rail #view-train #study-filters #btn-train-topics{box-shadow:none}
 #app-rail #view-train #study-filters #btn-train-topics.specific{border-color:var(--accent)}
+
+/* The exam's white paper palette stops at the mobile navigation. */
+body.night[data-view=kim] #site-mobile-nav{
+ --panel:var(--edition-paper);--accent:var(--edition-accent);
+ --edge:var(--study-line);--quiet:var(--study-muted);
+}

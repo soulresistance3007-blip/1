@@ -344,10 +344,10 @@
     #site-mobile-nav .nav-btn, #site-sidebar .side-nav-btn { transition: transform 0.08s ease; }
     body[data-view] #site-mobile-nav { background: #fbfcf8; border-color: #d3ddd4; }
     body[data-view] #site-mobile-nav .nav-btn {
-      background: #fbfcf8; color: #40564c; min-width: 0; border-top: 3px solid transparent; border-radius: 0;
+      background: transparent; color: var(--quiet); min-width: 0; border-top: 3px solid transparent; border-radius: 0;
     }
     body[data-view] #site-mobile-nav .nav-btn[aria-current="page"] {
-      color: #1b513e; background: #e3efe3; border-top-color: #217256;
+      color: var(--accent);
     }
     body[data-view] #site-mobile-nav .nav-symbol { font-size: 1.18rem; line-height: 1; }
     #reset-modal { width: min(24rem, calc(100% - 2rem)); margin: auto; color: #f1f5f9; border-radius: 1rem; background: #131722; }

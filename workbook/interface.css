@@ -28,7 +28,7 @@ body[data-view] #site-mobile-top :is(#btn-sound-toggle,.palette-trigger){border-
 body[data-view] #site-mobile-top button:hover:is(#btn-sound-toggle,.palette-trigger){color:var(--accent);background:var(--tint)}
 #site-mobile-top .site-mark,#site-mobile-top .site-mark .pic{background:var(--back);width:40px;height:40px;border-radius:50%;padding:0;color:inherit}
 body[data-view][data-edition] #site-mobile-nav{background:var(--panel);border-color:var(--edge);box-shadow:0 -3px 18px #172a5b07}
-body[data-view][data-edition] #site-mobile-nav .nav-btn{color:var(--quiet);box-shadow:none}
+body[data-view][data-edition] #site-mobile-nav .nav-btn{background:transparent;color:var(--quiet);box-shadow:none}
 body[data-view][data-edition] #site-mobile-nav .nav-btn[aria-current=page]{color:var(--accent)}
 body[data-view] #site-mobile-nav .nav-btn[aria-current=page] .nav-symbol{background:var(--tint)}
 #view-train{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,28%);gap:22px 24px;align-items:start}
