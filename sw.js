@@ -1,5 +1,5 @@
 const prefix = 'orfo-shell-v1-';
-const cacheName = prefix + 'atlas-4';
+const cacheName = prefix + 'atlas-5';
 const scope = new URL(self.registration.scope);
 const home = new URL('index.html', scope).href;
 const assets = [
