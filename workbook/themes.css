@@ -4,10 +4,6 @@ body.styled-edition[data-edition]:not([data-view=kim]){
  --study-line:color-mix(in srgb,var(--accent) 20%,var(--study-paper));--study-ink:color-mix(in srgb,var(--accent) 32%,#10131d);--study-muted:color-mix(in srgb,var(--accent) 45%,#55596a);
  --lift:0 5px 15px color-mix(in srgb,var(--accent) 6%,transparent)
 }
-body.styled-edition.night[data-edition]:not([data-view=kim]),
-body.night[data-view=kim] #site-mobile-nav{
- --study-muted:#c2c8dc;--study-ink:#f3f5ff;--study-line:color-mix(in srgb,var(--accent) 31%,var(--panel));--tint:color-mix(in srgb,var(--accent) 15%,var(--panel));--control:var(--accent);--on-accent:#15172c;--lift:none;color-scheme:dark
-}
 body[data-view] #app-rail #view-train .trainer-heading{grid-template-rows:auto auto auto}
 #app-rail #view-train .trainer-heading .hero-name{margin:2px 0 17px 30px}
 #app-rail #view-train .trainer-heading #study-modes{margin:0 0 21px 30px}
@@ -50,20 +46,6 @@ body[data-view] .trainer-heading #study-modes .mode-btn[aria-pressed=true]{color
 .theme-grid small{font:500 .73rem Inter}
 @media(max-width:440px){#room-body .theme-grid{gap:9px}.theme-grid strong,.theme-grid small{padding-inline:8px}.theme-grid strong{font-size:.78rem}}
 body.night[data-view] #view-train :is(#train-topics .task-pill[aria-pressed=true],#task-card-container .digit-btn[aria-pressed=true],#btn-next-task,#btn-check-task,#task-card-container .num-marker[aria-pressed=true],#task-card-container .row-toggle-btn:not(:disabled)[aria-pressed=true] .shrink-0){color:var(--on-accent)}
-body.night #view-train #task-card-container .row-toggle-btn:disabled :is(.task-explanation,.break-words,.font-bold){color:#242939}
-body.night #view-train #task-card-container .row-toggle-btn:disabled.row-other:not([aria-pressed=true]) :is(.break-words,.task-explanation,.font-bold){color:var(--quiet)}
-body.night #view-train #task-card-container .verdict *{color:#1d2442}
-body.night #app-rail :is(#view-blitz,#view-theory,#view-profile) :is(.bg-red-600,.bg-violet-600,.bg-emerald-600,.course-launch,.bg-amber-500,[class*="from-red-600"],[class*="from-violet"]) {color:#15192a}
-body.night #app-rail :is(#view-blitz,#view-theory,#view-profile) :is(.text-amber-400,.text-violet-300,.text-emerald-400,.text-red-400,.text-amber-300){color:var(--accent)}
-body.night #app-rail :is(#view-blitz,#view-theory,#view-profile) :is([class*="bg-emerald-950/"],[class*="bg-amber-950/"],[class*="bg-red-950/"],[class*="bg-violet-950/"],[class*="bg-slate-800/"],.bg-slate-800,.bg-slate-700,.bg-slate-900,.study-app-card) {background:var(--tint);color:var(--ink)}
-body.night #app-rail :is(#view-blitz,#view-theory,#view-profile) :is(.text-violet-200,.text-amber-200,.text-red-300,.text-emerald-300,.study-app-card p){color:var(--ink)}
-body.night #master-dialog :is(.master-feedback,.drill-feedback:not(:empty),.contrast article,.master-sentence){color:#15253d}
-body.night #master-dialog :is(.study-primary,.unit-drill .study-button,.study-button[aria-pressed=true]){color:#111623}
-body.night #master-dialog .work-count{color:var(--accent)}
-body.night #master-dialog .lesson-outline summary{color:var(--ink)}
-body.night #master-dialog .lesson-outline button{color:var(--ink)}
-body.night #master-dialog .letter-board button{color:var(--ink)}
-body.night #master-dialog :is(.unit-case,.unit-sheet,.workshop){color:var(--ink)}
 /* Broad layouts: newspaper masthead, notebook rail, night instrument panels. */
 @media(min-width:1024px){
  body:is([data-edition="1"],[data-edition="5"],[data-edition="14"]) #app-rail #view-train{grid-template-columns:290px minmax(0,1fr)}
@@ -148,9 +130,3 @@ body.night #view-train #study-filters .task-pill[aria-pressed=true]{color:var(--
 }
 #app-rail #view-train #study-filters #btn-train-topics{box-shadow:none}
 #app-rail #view-train #study-filters #btn-train-topics.specific{border-color:var(--accent)}
-
-/* The exam's white paper palette stops at the mobile navigation. */
-body.night[data-view=kim] #site-mobile-nav{
- --panel:var(--edition-paper);--accent:var(--edition-accent);
- --edge:var(--study-line);--quiet:var(--study-muted);
-}

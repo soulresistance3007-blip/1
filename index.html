@@ -385,8 +385,8 @@
     .theory-sub-tabs > button { padding-inline: .25rem; overflow-wrap: anywhere; }
     .mnemonic-quote {
       margin: 0; padding: .7rem .85rem;
-      background: #edf2e9; color: #233d32; border: 1px solid #cddccf;
-      border-inline-start: 3px solid #6a9478; border-radius: .65rem;
+      background: var(--well,#edf2e9); color: var(--ink-night,#233d32); border: 1px solid var(--line-night,#cddccf);
+      border-inline-start: 3px solid var(--accent-night,#6a9478); border-radius: .65rem;
       font-size: .9375rem; font-weight: 550; line-height: 1.6;
       white-space: pre-line; overflow-wrap: anywhere;
     }
@@ -396,32 +396,32 @@
       background: var(--study-paper); border-color: var(--study-line); box-shadow: none;
     }
     :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.bg-obsidian,[class~="bg-obsidian/60"],[class~="bg-obsidian/70"],[class~="bg-obsidian/80"],[class~="bg-obsidian/90"]) {
-      background: #edf2eb; border-color: #d7e1d7;
+      background: var(--well,#edf2eb); border-color: var(--line-night,#d7e1d7);
     }
     :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-white,.text-slate-100,.text-slate-200) { color: var(--study-ink); }
     :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-slate-300,.text-slate-400,.text-slate-500,[class~="text-slate-400/90"]) { color: var(--study-muted); }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-amber-200,.text-amber-300,.text-amber-400,[class~="text-amber-400/90"]) { color: #76550a; }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-emerald-200,.text-emerald-300,.text-emerald-400,[class~="text-emerald-200/80"],[class~="text-emerald-300/90"]) { color: #185d45; }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-red-200,.text-red-300,.text-red-400,.text-rose-300,.text-rose-400) { color: #953b33; }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-violet-200,.text-violet-300,.text-violet-400) { color: #5b417f; }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-amber-200,.text-amber-300,.text-amber-400,[class~="text-amber-400/90"]) { color: var(--accent-night,#76550a); }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-emerald-200,.text-emerald-300,.text-emerald-400,[class~="text-emerald-200/80"],[class~="text-emerald-300/90"]) { color: var(--positive,#185d45); }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-red-200,.text-red-300,.text-red-400,.text-rose-300,.text-rose-400) { color: var(--negative,#953b33); }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.text-violet-200,.text-violet-300,.text-violet-400) { color: var(--accent-night,#5b417f); }
 
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class*="bg-red-950/"],[class*="bg-red-600/"],[class*="bg-red-500/"]) { background: #f6e9e4; border-color: #d7aca3; }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class*="bg-emerald-950/"],[class*="bg-emerald-600/"],[class*="bg-emerald-500/"]) { background: #e7f0e5; border-color: #a9c4ae; }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class*="bg-amber-950/"],[class*="bg-amber-600/"],[class*="bg-amber-500/"]) { background: #f7eed7; border-color: #ddca97; }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class*="bg-violet-950/"],[class*="bg-violet-600/"],[class*="bg-violet-500/"],[class*="bg-sky-950/"]) { background: #eee9f3; border-color: #c9bed7; }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.bg-slate-700,.bg-slate-800,[class~="bg-slate-800/90"]) { background: #dce6da; border-color: #cbd8cd; }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class~="border-slate-700"],[class~="border-slate-700/80"],[class~="border-slate-800"],[class~="border-slate-800/80"],[class~="border-slate-800/90"],[class~="border-slate-700/60"]) { border-color: #d2ddd2; }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class*="bg-red-950/"],[class*="bg-red-600/"],[class*="bg-red-500/"]) { background: var(--pill,#f6e9e4); border-color: var(--line-accent,#d7aca3); }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class*="bg-emerald-950/"],[class*="bg-emerald-600/"],[class*="bg-emerald-500/"]) { background: var(--pill,#e7f0e5); border-color: var(--line-accent,#a9c4ae); }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class*="bg-amber-950/"],[class*="bg-amber-600/"],[class*="bg-amber-500/"]) { background: var(--pill,#f7eed7); border-color: var(--line-accent,#ddca97); }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class*="bg-violet-950/"],[class*="bg-violet-600/"],[class*="bg-violet-500/"],[class*="bg-sky-950/"]) { background: var(--pill,#eee9f3); border-color: var(--line-accent,#c9bed7); }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.bg-slate-700,.bg-slate-800,[class~="bg-slate-800/90"]) { background: var(--pill,#dce6da); border-color: var(--line-night,#cbd8cd); }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is([class~="border-slate-700"],[class~="border-slate-700/80"],[class~="border-slate-800"],[class~="border-slate-800/80"],[class~="border-slate-800/90"],[class~="border-slate-700/60"]) { border-color: var(--line-night,#d2ddd2); }
     :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) :is(.bg-red-600,.bg-emerald-600,.bg-violet-600,.bg-amber-500,[class~="from-red-600"],[class~="from-emerald-600"],[class~="from-violet-600"]) {
-      background: var(--study-green); color: #fff; border-color: var(--study-green); box-shadow: none;
+      background: var(--study-green); color: var(--on-accent,#fff); border-color: var(--study-green); box-shadow: none;
     }
     :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby)
       :is(.bg-red-600,.bg-emerald-600,.bg-violet-600,.bg-amber-500) > :is(.text-white,.text-slate-200,.text-obsidian) {
-      color: #fff;
+      color: var(--on-accent,#fff);
     }
     :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) .tap-btn {
       transition-property: transform;
     }
-    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) input::placeholder { color: #566a61; opacity: 1; }
+    :is(#view-train,#view-blitz,#view-theory,#view-profile,#kim-lobby) input::placeholder { color: var(--hint,#566a61); opacity: 1; }
     #study-modes .mode-btn { min-height: 53px; border-radius: .65rem; }
     #study-modes .mode-btn span:first-child { font-size: .85rem; }
     #study-modes .mode-btn span:last-child { color: #52645c; }
@@ -553,6 +553,7 @@
 <link rel="stylesheet" href="./workbook/paper.css">
 
 <link rel="stylesheet" href="./workbook/atelier.css">
+<link rel="stylesheet" href="./workbook/night.css">
 </head>
 <body data-view="train" class="antialiased selection:bg-red-500/30 selection:text-white">
 

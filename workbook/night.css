@@ -1,0 +1,158 @@
+/* The application shell, practice and exam share the same screen palette.
+   Paper styles remain independent for printing and PDF export. */
+@media screen {
+ html:has(body.night){background:#0b0e15;color-scheme:dark}
+ body.night[data-view][data-edition]{
+  color-scheme:dark;
+  --canvas:var(--ground);--study-paper:var(--edition-paper);--study-green:var(--edition-accent);
+  --study-ink:#f3f5ff;--study-muted:#c2c8dc;
+  --study-line:color-mix(in srgb,var(--edition-paper),var(--edition-accent) 23%);
+  --tint:color-mix(in srgb,var(--edition-paper),var(--edition-accent) 12%);
+  --well:color-mix(in srgb,var(--canvas) 64%,var(--panel));
+  --raised:color-mix(in srgb,var(--panel),white 5%);
+  --control:var(--accent);--on-accent:#101527;
+  --line-accent:color-mix(in srgb,var(--accent) 45%,var(--panel));
+  --edition-border:var(--edge);
+  --line-night:var(--edge);--accent-night:var(--accent);--ink-night:var(--ink);--hint:var(--quiet);--pill:var(--tint);
+  --positive:#8eebbb;--negative:#ffadaf;--warm:#ffd18c;
+  --good-bg:color-mix(in srgb,var(--panel),#36ce88 12%);
+  --bad-bg:color-mix(in srgb,var(--panel),#fb536d 14%);
+  --good-line:color-mix(in srgb,var(--panel),var(--positive) 52%);
+  --bad-line:color-mix(in srgb,var(--panel),var(--negative) 55%);
+  --lift:0 6px 18px #00000017;
+  color:var(--ink);background-color:var(--canvas);accent-color:var(--accent)
+ }
+ body.night #site-mobile-top .streak-meter{background:color-mix(in srgb,var(--panel),#f9a344 11%);color:var(--warm)}
+ body.night #site-mobile-top .site-mark{border-color:var(--line-accent)}
+ body.night #app-rail :is(#view-blitz,#view-theory,#view-profile) .bg-panel{border-color:var(--edge)}
+ body.night #app-rail :is(#view-blitz,#view-theory,#view-profile) :is([class*="border-slate-"],.study-button){border-color:var(--edge)}
+ body.night #app-rail :is(#view-blitz,#view-theory,#view-profile) :is(.bg-obsidian,[class~="bg-obsidian/70"],[class~="bg-obsidian/60"],.bg-slate-900){background:var(--well);color:var(--ink)}
+ body.night #app-rail :is(#view-blitz,#view-theory,#view-profile) :is(.text-amber-300,.text-amber-400,.text-violet-300,.text-violet-400){color:var(--accent)}
+ body.night #app-rail :is(#view-blitz,#view-theory,#view-profile) :is(.bg-amber-500,.bg-violet-600,.bg-red-600,.bg-emerald-600,.course-launch,[class~="from-red-600"],[class~="from-violet-600"]){
+  color:var(--on-accent);background:var(--accent);border-color:var(--accent)
+ }
+ body.night #view-theory .theory-sub-tabs button[class*="bg-red-600"],
+ body.night #app-rail #view-blitz .blitz-filter-btn[class*="bg-amber-500"],
+ body.night #app-rail #view-profile .grind-btn{
+  background:var(--tint);color:var(--accent);border:1px solid var(--line-accent)
+ }
+ body.night #view-theory .theory-sub-tabs button[class*="bg-red-600"],
+ body.night #app-rail #view-blitz .blitz-filter-btn[class*="bg-amber-500"]{border-color:var(--accent)}
+ body.night #app-rail #view-profile .grind-btn{font-size:.82rem;min-height:40px}
+ body.night #app-rail #view-profile .grind-btn:is(:hover,:focus-visible){background:var(--accent);color:var(--on-accent)}
+ body.night #view-profile .mastery-column{background:var(--well);border-color:var(--edge)}
+ body.night #view-profile .mastery-column .bg-slate-700{background:var(--line-accent)}
+ body.night #view-profile .mastery-column .bg-emerald-500{background:var(--positive)}
+ body.night #view-profile .mastery-column .bg-red-500{background:var(--negative)}
+ body.night #app-rail #view-profile .mastery-column .bg-amber-500{background:var(--warm)}
+ body.night #view-theory [class~="bg-obsidian/60"] :is(.text-xs,h4){font-size:.92rem;line-height:1.62}
+ body.night #view-theory [class~="bg-obsidian/60"] h4{font:800 .9rem/1.4 Manrope;letter-spacing:.025em}
+ body.night #view-theory [class~="bg-obsidian/60"] .text-red-400{color:var(--accent)}
+ body.night :is(.study-app-card p,.mnemonic-note){color:var(--quiet)}
+ body.night #app-rail #view-theory :is(input,select){background:var(--well);color:var(--ink);border-color:var(--line-accent)}
+ body.night #view-blitz #blitz-card{border-top:2px solid var(--accent)}
+ body.night #blitz-card :is(.gap-highlight,.bold-target){background:var(--tint);color:var(--accent);border-color:var(--line-accent)}
+ body.night #view-blitz #blitz-card .blitz-opt-btn:not(:disabled){color:var(--ink);border-color:var(--line-accent);background:var(--raised)}
+ body.night #view-blitz #blitz-card .blitz-opt-btn:not(:disabled):is(:hover,:focus-visible){color:var(--accent);background:var(--tint);border-color:var(--accent)}
+
+ /* Feedback: answer text stays legible even after the buttons are disabled. */
+ body.night #app-rail #blitz-card :is(.answer-letter-ok,.blitz-opt-btn.bg-emerald-600,[class*="bg-emerald-950/"]),
+ body.night #view-train #task-card-container :is(.row-correct:disabled,[class*="bg-emerald-950/"],.num-marker.expected){
+  background:var(--good-bg);color:var(--positive);border-color:var(--good-line);outline-color:var(--good-line);box-shadow:none
+ }
+ body.night #app-rail #blitz-card :is(.answer-letter-diff,.blitz-opt-btn.bg-red-600,[class*="bg-red-950/"]),
+ body.night #view-train #task-card-container :is(.row-other:disabled[aria-pressed=true],[class*="bg-red-950/"],.num-marker.missed){
+  background:var(--bad-bg);color:var(--negative);border-color:var(--bad-line);outline-color:var(--bad-line);box-shadow:none
+ }
+ body.night #view-train #task-card-container :is(.verdict,.task-explanation,.row-toggle-btn:disabled .break-words),
+ body.night #view-blitz #blitz-card .blitz-explanation p{color:var(--ink)}
+ body.night #view-train #task-card-container .task-explanation{border-color:var(--edge)}
+ body.night #view-train #task-card-container .row-correct .task-explanation>.font-bold{color:var(--positive)}
+ body.night #view-train #task-card-container .row-other[aria-pressed=true] .task-explanation>.font-bold{color:var(--negative)}
+ body.night #view-train #task-card-container .study-rematch{color:var(--accent);background:var(--tint);border-color:var(--accent)}
+ body.night #view-train #task-card-container .row-toggle-btn[aria-pressed=true]>div::after{color:var(--on-accent)}
+ body.night #view-train #task-card-container .row-toggle-btn:not(:disabled)>div::after{border-color:var(--line-accent)}
+ body.night #view-train .trainer-heading #study-modes .mode-btn[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+ body.night .idea-icon{color:var(--warm);background:var(--raised)}
+
+ /* Reference, course and dialogs. */
+ body.night[data-view] :is(#master-dialog,#study-lab,#study-install-dialog,#tour-card,#kim-submit-dialog,#style-room:not([data-room-mode=avatar])){
+  color-scheme:dark;color:var(--ink);background:var(--panel);border-color:var(--edge)
+ }
+ body.night #master-dialog{background:var(--canvas)}
+ body.night #master-dialog :is(.master-card p,.master-card li,.master-sentence,.master-status,.lesson-outline button,.textbook blockquote),
+ body.night :is(.study-dialog-inner p,#kim-submit-dialog p,#tour-card header small){color:var(--ink)}
+ body.night #master-dialog :is(.master-status,.master-card a,.work-count,.step-list li::marker){color:var(--accent)}
+ body.night #master-dialog :is(.master-feedback,.master-sentence,.contrast article,.textbook blockquote,.drill-feedback:not(:empty)),
+ body.night #study-lab :is(.lab-sample,.lab-duel,.lab-insert){background:var(--well);border-color:var(--line-accent);color:var(--ink)}
+ body.night #master-dialog :is([data-result=ok] .drill-feedback,.master-feedback,.contrast article:first-child){background:var(--good-bg);border-color:var(--good-line);color:var(--ink)}
+ body.night #master-dialog :is([data-result=retry] .drill-feedback,.contrast article+article,.study-button[aria-invalid=true]),
+ body.night #study-lab [aria-invalid=true]{background:var(--bad-bg);color:var(--ink);border-color:var(--bad-line)}
+ body.night #master-dialog :is(.workshop section,.unit-drill,.master-card,.master-header,.unit-case){border-color:var(--edge)}
+ body.night #master-dialog :is(.lesson-outline,.letter-board button,.answer-line input){color:var(--ink);background:var(--well);border-color:var(--line-accent)}
+ body.night #master-dialog .lesson-outline summary{color:var(--ink)}
+ body.night #style-room:not([data-room-mode=avatar]) header{background:var(--panel);border-color:var(--edge)}
+ body.night #style-room .sound-desk button,
+ body.night :is(#study-lab,#study-install-dialog,#tour-card,#kim-submit-dialog) button,
+ body.night #master-dialog :is(.course-welcome,.chapter-head) .study-button{
+  background:var(--raised);border-color:var(--line-accent);color:var(--ink)
+ }
+ body.night #study-lab .lab-insert{background:var(--tint);color:var(--accent)}
+ body.night #style-room:not([data-room-mode=avatar]) header button,body.night #tour-card [data-tour-next],
+ body.night #study-lab :is(.study-primary,[aria-pressed=true]):not([aria-invalid=true]),
+ body.night #master-dialog :is(.study-primary,.unit-drill .study-button,.study-button[aria-pressed=true],.master-tabs .study-button[aria-selected=true]):not([aria-invalid=true]){
+  background:var(--accent);color:var(--on-accent);border-color:var(--accent)
+ }
+ body.night #style-room .theme-grid button{background:var(--well);color:var(--ink);border-color:var(--edge)}
+ body.night #style-room .theme-grid button small{color:var(--quiet)}
+ body.night #style-room .theme-grid [data-theme][aria-pressed=true]{outline-color:var(--accent)}
+ body.night #style-room .theme-grid [data-theme][aria-pressed=true]::after{background:var(--accent);color:var(--on-accent)}
+}
+
+@media screen {
+ body.night #app-rail #view-train #task-card-container .num-marker.expected{color:var(--positive)}
+ body.night #app-rail #view-train #task-card-container .num-marker.missed{color:var(--negative)}
+ /* Keep the exam typography and sheet layout. Only the screen uses theme colors. */
+ body.night #view-kim #kim-lobby :is(.exam-intro,.exam-mode-picker label),body.night #kim-draft-banner>div,
+ body.night #view-kim .exam-toolbar,body.night #view-kim #kim-paper-sheet.kim-paper{
+  background:var(--panel);color:var(--ink);border-color:var(--edge);box-shadow:var(--lift)
+ }
+ body.night #view-kim #kim-lobby :is(.trainer-label,h2,h3,legend,strong),
+ body.night #kim-paper-sheet :is(.paper-running,.paper-instruction,.kim-num-box){color:var(--ink);border-color:var(--quiet)}
+ body.night #view-kim #kim-lobby :is(.exam-intro p,small,.kim-var-btn>div:last-child .bg-slate-800){color:var(--quiet)}
+ body.night #view-kim #kim-lobby .exam-mode-picker label{background:var(--well);box-shadow:none}
+ body.night #view-kim #kim-lobby .exam-mode-picker label:has(:checked){
+  border-color:var(--accent);background:var(--tint);box-shadow:inset 2px 0 var(--accent)
+ }
+ body.night #view-kim #kim-lobby #kim-variants-grid .kim-var-btn{
+  background:linear-gradient(-135deg,var(--canvas) 12px,var(--edge) 12.5px,var(--line-accent) 23px,var(--panel) 23.5px)
+ }
+ body.night #view-kim #kim-lobby :is(.kim-var-btn>div:last-child,.paper-title){border-color:var(--edge)}
+ body.night #view-kim .kim-barcode{filter:invert(1);mix-blend-mode:screen;opacity:.8}
+ body.night #view-kim #kim-paper-sheet .kim-answer-input,
+ body.night #kim-paper-sheet .kim-tap-digit,body.night #view-kim #btn-kim-discard-draft{
+  color:var(--ink);background:var(--well);border-color:var(--line-accent);outline-color:var(--accent)
+ }
+ body.night #view-kim .exam-toolbar .exam-tool.answered{background:var(--good-bg);color:var(--positive);border-color:var(--good-line)}
+ body.night #view-kim #kim-paper-sheet .kim-tap-digit[aria-pressed=true],
+ body.night #view-kim :is(#btn-kim-random,#btn-kim-submit-top,#btn-kim-submit,#btn-kim-to-lobby,#btn-kim-resume-draft){
+  color:var(--on-accent);background:var(--accent);border-color:var(--accent)
+ }
+ body.night #kim-paper-sheet .kim-num-box{background:var(--well)}
+ body.night #kim-results-protocol .bg-panel{background:var(--panel);color:var(--ink)}
+ body.night #kim-results-protocol .bg-obsidian{background:var(--well);border-color:var(--edge)}
+ body.night #kim-results-protocol thead{background:var(--raised)}
+ body.night #kim-results-protocol :is(.text-slate-400,.text-slate-300){color:var(--quiet)}
+ body.night #kim-results-protocol :is(.text-red-300,.text-red-400){color:var(--negative)}
+ body.night #kim-results-protocol :is(.text-emerald-300,.text-emerald-400){color:var(--positive)}
+ body.night #kim-paper-sheet .syntax-review{--ink:inherit;--accent:inherit;--tint:inherit;--edge:inherit}
+ body.night #view-kim #kim-paper-sheet :is([class*="bg-emerald-50"],.bg-emerald-100),body.night #kim-lobby .kim-var-btn [class*="bg-emerald-500/"]{
+  background:var(--good-bg)!important;color:var(--positive)!important;border-color:var(--good-line)!important
+ }
+ body.night #view-kim #kim-paper-sheet :is([class*="bg-red-50"],.bg-red-100),body.night #kim-lobby .kim-var-btn [class*="bg-red-500/"]{
+  background:var(--bad-bg)!important;color:var(--negative)!important;border-color:var(--bad-line)!important
+ }
+ body.night #view-kim #kim-paper-sheet :is(.text-emerald-800,.text-red-800){color:inherit}
+ body.night #view-kim #kim-paper-sheet :is([class*="bg-emerald-50/"],[class*="bg-red-50/"])>div:not(.text-emerald-800,.text-red-800){color:var(--ink)}
+ body.night #view-kim #kim-paper-sheet .text-slate-500{color:var(--quiet)}
+}
