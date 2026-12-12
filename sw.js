@@ -1,12 +1,13 @@
 const prefix = 'orfo-shell-v1-';
-const cacheName = prefix + 'night-1';
+const cacheName = prefix + 'full26-1';
 const scope = new URL(self.registration.scope);
 const home = new URL('index.html', scope).href;
 const assets = [
+  'expert/corpus.js','expert/complete.js','workbook/full.js','workbook/full.css',
   'workbook/night.css','workbook/atelier.css','workbook/atelier.js',
   ...Array.from({length:16},(_,i)=>`workbook/scenes/${i}.svg`),
   "workbook/interface.css", "workbook/paper.css", "workbook/themes.css", "workbook/types.css", "workbook/fonts/jetbrains-mono-cyrillic-wght-normal.woff2", "workbook/fonts/manrope-cyrillic-wght-normal.woff2", "workbook/fonts/jetbrains-mono-latin-wght-normal.woff2", "workbook/fonts/pt-serif-latin-400-normal.woff2", "workbook/fonts/pt-serif-latin-700-normal.woff2", "workbook/fonts/pt-serif-cyrillic-700-normal.woff2", "workbook/fonts/manrope-latin-wght-normal.woff2", "workbook/fonts/pt-serif-cyrillic-400-normal.woff2","workbook/fonts/ui.woff", "workbook/fonts/inter-latin.woff2", "workbook/fonts/lora-cyrillic.woff2", "workbook/fonts/inter-cyrillic.woff2", "workbook/fonts/lora-latin.woff2", "workbook/fonts.css", "workbook/study.css", "workbook/study.js", "workbook/seminars.js",
-  'manifest.webmanifest','workbook/edition.css','workbook/edition.js','workbook/units.js',...['texts','rows','passages','syntax','cases','atlas','answers','engine'].map(file=>'expert/'+file+'.js'),...Array.from({length:6},(_,i)=>'studio/characters/face-'+i+'.webp'),
+  'manifest.webmanifest','workbook/edition.css','workbook/edition.js','workbook/units.js',...['texts','rows','passages','syntax','cases','atlas','scoring26','deck26'].map(file=>'expert/'+file+'.js'),...Array.from({length:6},(_,i)=>'studio/characters/face-'+i+'.webp'),
   ...[32,180,192,512].map(size=>'studio/mark-'+size+'.png'),
   ...['tap','nav','ok','err'].map(action=>'workbook/sounds/'+action+'.wav')]
   .map(path => new URL(path, scope).href);

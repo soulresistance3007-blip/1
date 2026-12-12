@@ -1,0 +1,67 @@
+/* Shared reading blocks and answer fields */
+.reader26,.source-question,.review26,.entry26{min-width:0;overflow-wrap:anywhere;line-height:1.65}
+.reader26{scroll-margin-top:13rem}
+.reader26 p{margin:.6em 0;text-indent:1.15em}
+.reader26 :is(h3,summary){font-weight:800;line-height:1.4;margin-bottom:.75rem}
+.reader26 summary{cursor:pointer}
+.reader26 mark{color:inherit;background:none;font-weight:800;border-bottom:2px dotted currentColor}
+.source-line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem;text-align:left;padding-block:.24em}
+.pair26{display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr)}
+.pair26>div{min-width:0}
+.pair26 h4{font-weight:bold;margin-bottom:.4rem}
+.pair26 .source-line+.source-line{border-top:1px solid color-mix(in srgb,currentColor 13%,transparent);padding-block:.6rem}
+.letters26{display:grid;grid-template-columns:repeat(5,1fr);margin:1.1rem 0 .45rem;max-width:22rem;text-align:center;border:1px solid currentColor;border-radius:5px}
+.letters26 span+span{border-left:1px solid currentColor}
+.letters26 b{display:block;border-top:1px solid currentColor}
+.pre26{white-space:pre-line;line-height:1.85}
+.review26 p{margin:.7rem 0}
+.review26 a,.text-back,.lesson-case a{text-decoration:underline;text-underline-offset:.2em}
+.review26 h4{font-weight:800}
+#kim-paper-sheet .reader26{margin:1.5rem auto 1rem;font:inherit}
+#kim-paper-sheet .reader26 h3{text-align:center}
+#kim-paper-sheet .text-back{display:inline-block;margin-top:1.3em;font-size:.9em}
+#kim-paper-sheet .review26{border-left:2px solid currentColor;padding-left:.9em;font-size:.95em}
+#kim-paper-sheet .kim-answer-input[inputmode=text]{max-width:100%;width:min(25ch,100%);letter-spacing:normal}
+#kim-paper-sheet :is(.reader26,.source-question,.review26){break-inside:auto}
+#kim-paper-sheet .source-line{break-inside:avoid}
+#kim-paper-sheet .exam-question:has(.pair26){break-inside:auto}
+@media screen{
+ body.course-window>dialog#study-lab[open]{display:block!important}
+ #task-card-container :is(.reader26,.review26){padding:clamp(.8rem,2vw,1.25rem);border:1px solid var(--edge);background:var(--tint);color:var(--ink);border-radius:var(--small)}
+ #task-card-container .reader26 p{font:1.04rem/1.7 var(--serif,Georgia,serif)}
+ #task-card-container :is(.reader26 summary,.review26 a,.source-line>b,.letters26 b,.pair26 h4){color:var(--accent)}
+ #task-card-container .pick26,#task-card-container .inline26{color:var(--ink);border:1px solid var(--edge);background:var(--panel);border-radius:var(--small);font:inherit}
+ #task-card-container .pick26{padding:.8rem;width:100%;margin:.32rem 0;line-height:1.55}
+ #task-card-container .inline26{font-size:.88em;line-height:1.85;vertical-align:middle;min-width:1.9rem;margin:.12rem;background:var(--tint)}
+ #task-card-container :is(.pick26,.inline26):is(:hover,[aria-pressed=true]){border-color:var(--accent);background:var(--tint)}
+ #task-card-container .pick26[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent)}
+ #task-card-container .inline26[aria-pressed=true],#task-card-container .entry26 #btn-check-task{background:var(--accent);color:var(--on-accent,#fff)}
+ #task-card-container .source-question .correct26{outline:2px solid var(--positive,#19986c);outline-offset:-2px;opacity:1}
+ #task-card-container .source-question .wrong26{outline:2px dashed var(--negative,#c84149);outline-offset:-2px;opacity:1}
+ #task-card-container .entry26{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+ #task-card-container .entry26 input,#rules26{padding:.8rem;background:var(--panel);color:var(--ink);border-radius:var(--small);border:1px solid var(--edge);font-size:1rem;width:100%;min-width:0}
+ #task-card-container .entry26 input:focus{outline:2px solid var(--accent);outline-offset:1px}
+ .entry26>div{display:flex;gap:.5rem}
+ #task-card-container .entry26 button{flex:1;border-radius:var(--small);padding:.65rem;min-height:46px;background:var(--tint);color:var(--ink);font-size:.9rem;font-weight:750}
+ #task-card-container .entry26 #btn-check-task{flex:2}
+ #theory-rules-panel .h-scroll-strip:has(.guide-pill){display:none!important}
+ #rules26{font-weight:bold}
+ #masteryChart{grid-template-rows:repeat(2,minmax(0,1fr))}
+ #kim-results-protocol td{overflow-wrap:anywhere;white-space:normal}
+ @media(max-width:675px){
+  #view-train #train-topics:not(.hidden){max-height:58dvh;overflow-y:auto;overscroll-behavior:contain}
+  .course-window #master-dialog .master-tabs{display:grid;grid-template-columns:1fr 1fr}
+  #theory-guide-content h3{overflow-wrap:anywhere}
+  #theory-guide-content>div>div:first-child{flex-wrap:wrap}
+  #task-card-container .question-name strong{overflow-wrap:anywhere}
+  .source-question{font-size:1rem}
+ }
+}
+@media(min-width:880px){.pair26{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.pair26:has(>div:first-child:nth-last-child(2))>div:first-child{align-self:start}}
+@media print{.letters26 b{color:transparent}.reader26 p{widows:2;orphans:2}}
+.pair26 .source-line span{white-space:pre-line}
+#task-card-container :is(.source-question,.review26) strong{font-weight:800}
+.stress-list{display:grid;gap:.4rem;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr))}
+.stress-list details{padding:.6rem;border-radius:var(--small);background:var(--tint);color:var(--ink)}
+.stress-list summary{cursor:pointer}
+.stress-list strong{color:var(--accent);font-weight:900}
