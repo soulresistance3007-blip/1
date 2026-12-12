@@ -6,6 +6,7 @@ const fixedExpertCount = 10;
 const expertEdition = 2;
 const existingByNumber = {15:TASKS_15, 17:TASKS_17, 18:TASKS_18, 19:TASKS_19, 20:TASKS_20, 21:TASKS_21};
 const signRules = {
+  R:'Запятые выделяют обращение.',
   S:'Тире разделяет подлежащее и именное сказуемое. Обе стороны называют один предмет или признак.',
   A:'Тире обособляет приложение: уже названный предмет получает второе название или характеристику.',
   O:'Тире отделяет перечисление от следующего за ним обобщающего слова.',
@@ -50,21 +51,20 @@ const linesOf = source => source.trim().split('\n');
 
 function analysisTask(lines, index) {
   const [sign, ...linesWithRules] = lines;
-  const counts = new Map(), sentences = [];
+  const sentences = [];
   const rows = linesWithRules.map((line,i) => {
-    const [rule, sentence] = line.split('|');
+    const [rule, sentence, bases] = line.split('|');
     const n=i+1;
-    if(rule!=='N') counts.set(rule,(counts.get(rule)||0)+1);
     sentences.push('('+n+') '+sentence);
     const reason = rule==='A' && sign==='запятая' ? 'Обособлено приложение при имени собственном: дано второе название того же лица.' :
       rule==='B' ? signRules.B+(sign==='тире'?' Найди две основы. Проверь, можно ли передать связь словами «если… то», «когда… то» или «поэтому».':' Найди две основы. Подставь «потому что» для причины или «а именно» для пояснения.') : signRules[rule];
-    return {n,rule,text:sentence,full:reason};
+    return {n,rule,text:sentence,bases,full:reason};
   });
-  const matches = [...counts].filter(([,count])=>count>=2);
-  if(matches.length!==1) throw Error('Неоднозначная группа в тексте '+index);
+  const groups=groupByRule(rows);
+  if(!groups.length || rows.length>9) throw Error('Проверь разметку текста '+index);
   return {id:'analysis-'+index,num:21,tag:expertTag,maxDigit:rows.length,
     prompt:'Найдите предложения, в которых '+sign+' ставится в соответствии с одним и тем же правилом пунктуации. Запишите номера этих предложений.',
-    sentence:sentences.join(' '),rows,answer:rows.filter(r=>r.rule===matches[0][0]).map(r=>r.n)};
+    sentence:sentences.join(' '),rows,answer:groups[0]};
 }
 
 function markedTask(num, source, id, wantDouble = true) {
@@ -191,6 +191,9 @@ function fixedExpertPapers(){
   }));
   return fixedPapers;
 }
+// Freeze the numbered exam corpus before extending the pool for fresh random draws.
+fixedExpertPapers();
+extendExpertBanks();
 const reservedKeys=new Map();
 function reservedFor(num){
   if(!reservedKeys.has(num))reservedKeys.set(num,new Set(fixedExpertPapers().map(tasks=>exerciseKey(tasks[num-9]))));

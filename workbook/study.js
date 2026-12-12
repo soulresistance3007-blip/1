@@ -69,9 +69,11 @@ function enhanceQuestion(container) {
       button.setAttribute('aria-pressed',selected);
       button.disabled = taskChecked;
       if (taskChecked) {
-        const required = currentTask.answer.includes(digit);
+        const groups=answerGroups(currentTask);
+        const match=groups.find(g=>sortedKey(g)===sortedKey(selectedDigits));
+        const required=match?match.includes(digit):groups.some(g=>g.includes(digit));
         button.classList.toggle('expected',required);
-        button.classList.toggle('missed',selected !== required);
+        button.classList.toggle('missed',groups.length>1 ? selected && !match : selected !== required);
       } else {
         button.onclick = () => toggleDigit(digit);
       }

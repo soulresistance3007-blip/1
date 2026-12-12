@@ -19,11 +19,6 @@ const editions = [
 ];
 const installedMode = matchMedia('(display-mode: standalone)');
 const inApp = () => installedMode.matches || navigator.standalone === true;
-const animals = ['Кот-библиограф','Лис-редактор','Сонный кит','Обескураженный медведь','Возмущённый страус','Суперкрутая жаба'];
-const faces = ['🐱','🦊','🐳','🐻','🐦','🐸'];
-const moustaches = ['Подкрученные','Карандаш','Морж','Французские'];
-const props = ['Без аксессуара','Монокль','Корона','Очки','Цилиндр'];
-const grounds = ['#fae2ad','#c5dcf4','#f2cae1','#bbdfc8','#dad3fb','#f7c4a8'];
 let edition = 0;
 function readIndex(key, length, fallback=0){
   try {
@@ -33,16 +28,13 @@ function readIndex(key, length, fallback=0){
   } catch { return fallback; }
 }
 function storeIndex(key,value){try{localStorage.setItem('orfo-'+key,value)}catch{}}
-function portrait(face, whiskers, prop, ground){
-  return '<span aria-hidden="true" class="pic face-'+face+' whiskers-'+whiskers+'" style="--back:'+grounds[ground]+';--col:'+(face%3)*50+'%;--row:'+Math.floor(face/3)*100+'%"><img class="art" src="./studio/characters/face-'+face+'.webp" alt=""><span class="whiskers"></span><span class="prop prop-'+prop+'">'+['','◯','♛','🕶','🎩'][prop]+'</span></span>';
-}
 const palette=document.createElement('dialog');
 palette.id='style-room';
 palette.setAttribute('aria-labelledby','room-title');
 palette.innerHTML='<header><h2 id="room-title"></h2><form method="dialog"><button class="study-button">Готово</button></form></header><div id="room-body"></div>';
 document.body.append(palette);
 const bodyBox=palette.querySelector('#room-body');
-let face, whiskers, prop, ground;
+let look;
 function themeButton(id){
   const [name,accent,paper,radius,font,hero,canvas,subtitle]=editions[id];
   return `<button data-theme="${id}" aria-pressed="${edition===id}" style="--swatch:${hero};--swatch-font:${font};--tile:${paper};--tile-ink:${accent}">
@@ -53,10 +45,7 @@ function profileName(){try{return localStorage.getItem('orfo-name')||''}catch{re
 function applyStyle(){
   const enabled=inApp();
   edition=enabled?readIndex('edition',editions.length):0;
-  face=readIndex('face',faces.length);
-  whiskers=readIndex('whiskers',moustaches.length);
-  prop=readIndex('prop',props.length,face===5?3:0);
-  ground=readIndex('ground',grounds.length);
+  look=atelier.read();
   const [,accent,paper,round,font,hero,canvas]=editions[edition];
   document.body.style.setProperty('--hero',hero);
   document.body.style.setProperty('--ground',canvas);
@@ -66,19 +55,16 @@ function applyStyle(){
   Object.entries({accent,paper,round:round+'px',font}).forEach(([k,v])=>document.body.style.setProperty('--edition-'+k,v));
   document.body.dataset.edition=edition;
   document.body.classList.toggle('styled-edition',edition>0);
-  document.querySelectorAll('.site-mark .brand-new').forEach(el=>{el.innerHTML=portrait(face,whiskers,prop,ground)});
+  document.querySelectorAll('.site-mark .brand-new').forEach(el=>{el.innerHTML=atelier.portrait(look)});
 
   document.querySelectorAll('[data-room="theme"]').forEach(el=>{el.hidden=!enabled});
   const panel=document.querySelector('#wardrobe');
   panel.hidden=false;
-  panel.innerHTML='<div class="profile-id">'+portrait(face,whiskers,prop,ground)+'<strong></strong></div><button data-room="avatar" class="study-button">Настроить профиль</button> <button class="study-button" data-room="sounds">Звуки интерфейса</button>';
+  panel.innerHTML='<div class="profile-id">'+atelier.portrait(look)+'<strong></strong></div><button data-room="avatar" class="study-button">Настроить профиль</button> <button class="study-button" data-room="sounds">Звуки интерфейса</button>';
   if (enabled) panel.insertAdjacentHTML('beforeend',' <button data-room="theme" class="study-button">Тема · '+editions[edition][0]+'</button>');
-  panel.querySelector('strong').textContent=profileName()||animals[face];
+  panel.querySelector('strong').textContent=profileName()||atelier.names[look.face];
 }
-function choices(key,title,labels,active){
-  return '<fieldset><legend>'+title+'</legend><div class="choices">'+labels.map((label,i)=>'<button data-part="'+key+'" data-index="'+i+'" aria-pressed="'+(active===i)+'">'+label+'</button>').join('')+'</div></fieldset>';
-}
-function renderRoom(mode){
+function renderRoom(mode,initial=true){
   palette.dataset.roomMode=mode;
   palette.querySelector('h2').textContent=mode==='theme'?'Темы оформления':'Мой аватар';
   if (mode === 'sounds') {
@@ -90,23 +76,31 @@ function renderRoom(mode){
     bodyBox.innerHTML = '<div class="theme-grid">'+editions.map((_,i)=>themeButton(i)).join('')+'</div>';
     return;
   }
-  bodyBox.innerHTML='<div class="avatar-preview">'+portrait(face,whiskers,prop,ground)+'<div><strong>'+animals[face]+'</strong><label>Имя профиля<input id="orfo-name" maxlength="28" placeholder="Как тебя называть?"></label></div></div>'+
-    choices('face','Персонаж',animals.map((name,i)=>portrait(i,whiskers,prop,ground)+'<span>'+name+'</span>'),face)+choices('whiskers','Усы',moustaches,whiskers)+
-    choices('prop','Аксессуар',props,prop)+choices('ground','Фон',['Мёд','Небо','Роза','Мята','Сирень','Персик'],ground);
+  bodyBox.innerHTML=atelier.edit(look,initial);
+  bodyBox.querySelector('[data-undo]').disabled=!atelier.canUndo();
   bodyBox.querySelector('#orfo-name').value=profileName();
 }
 document.addEventListener('click',e=>{
   const open=e.target.closest('[data-room]');
   if(open){if(open.dataset.room==='theme'&&!inApp())return;renderRoom(open.dataset.room);palette.showModal();return}
-  const choice=e.target.closest('#style-room [data-theme],#style-room [data-part]');
+  const control=e.target.closest('#room-body [data-part],#room-body [data-atelier-tab],#room-body [data-dice],#room-body [data-undo]');
+  if(control){
+    const rack=bodyBox.querySelector('.rack'),scroll=rack.scrollTop,overall=bodyBox.scrollTop;
+    const tab=control.hasAttribute('data-atelier-tab');
+    const selector=tab?'nav [data-atelier-tab="'+control.dataset.atelierTab+'"]':control.dataset.part?'[data-part="'+control.dataset.part+'"][aria-pressed=true]':control.hasAttribute('data-dice')?'[data-dice]':'[data-undo]';
+    atelier.change(control);applyStyle();renderRoom('avatar',false);
+    bodyBox.scrollTop=overall;
+    if(!tab)bodyBox.querySelector('.rack').scrollTop=scroll;
+    bodyBox.querySelector(selector)?.focus({preventScroll:true});
+    return;
+  }
+  const choice=e.target.closest('#style-room [data-theme]');
   if(!choice)return;
-  const key=choice.dataset.part||'edition';
-  storeIndex(key,choice.dataset.index??choice.dataset.theme);
+  storeIndex('edition',choice.dataset.theme);
   const savedScroll=palette.scrollTop;
-  applyStyle();renderRoom(palette.dataset.roomMode);palette.scrollTop=savedScroll;
-  if(key==='edition')playTone('nav');
-  const selector=key==='edition'?'[data-theme="'+edition+'"]':'[data-part="'+key+'"][aria-pressed="true"]';
-  bodyBox.querySelector(selector)?.focus({preventScroll:true});
+  applyStyle();renderRoom('theme');palette.scrollTop=savedScroll;
+  playTone('nav');
+  bodyBox.querySelector('[data-theme="'+edition+'"]')?.focus({preventScroll:true});
 });
 installedMode.addEventListener?.('change',()=>{if(palette.open)palette.close();applyStyle()});
 applyStyle();
@@ -114,7 +108,7 @@ document.addEventListener('input',event=>{
   if(event.target.id!=='orfo-name')return;
   const name=event.target.value.slice(0,28);
   try{localStorage.setItem('orfo-name',name)}catch{}
-  document.querySelector('#wardrobe strong').textContent=name.trim()||animals[face];
+  document.querySelector('#wardrobe strong').textContent=name.trim()||atelier.names[look.face];
 });
 const soundBank=new Map();
 function soundLevel() {

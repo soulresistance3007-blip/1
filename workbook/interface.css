@@ -26,7 +26,7 @@ body[data-view][data-edition] #site-mobile-top{position:relative;background:var(
 .streak-meter .ui-icon{fill:#ff992c;stroke:#fa7c1c}
 body[data-view] #site-mobile-top :is(#btn-sound-toggle,.palette-trigger){border-radius:50%;padding:0;color:var(--quiet);background:transparent;border:none;display:grid;place-items:center;min-width:36px;min-height:40px;font:600 1rem/1 Inter}
 body[data-view] #site-mobile-top button:hover:is(#btn-sound-toggle,.palette-trigger){color:var(--accent);background:var(--tint)}
-#site-mobile-top .site-mark,#site-mobile-top .site-mark .pic{background:var(--back);width:40px;height:40px;border-radius:50%;padding:0;color:inherit}
+#site-mobile-top .site-mark{background:var(--back);width:40px;height:40px;border-radius:50%;padding:0;color:inherit}
 body[data-view][data-edition] #site-mobile-nav{background:var(--panel);border-color:var(--edge);box-shadow:0 -3px 18px #172a5b07}
 body[data-view][data-edition] #site-mobile-nav .nav-btn{background:transparent;color:var(--quiet);box-shadow:none}
 body[data-view][data-edition] #site-mobile-nav .nav-btn[aria-current=page]{color:var(--accent)}
@@ -147,7 +147,7 @@ body #view-train .gap-highlight{padding:0 2px;letter-spacing:1px}
  body[data-view] #app-rail main{padding-top:14px}
  #site-mobile-top .top-rail{height:61px;gap:6px}
  .wordmark{font-size:1.1rem;gap:6px}.wordmark img{width:32px;height:32px}
- #site-mobile-top .site-mark,#site-mobile-top .site-mark .pic{width:35px;height:35px}
+ #site-mobile-top .site-mark{width:35px;height:35px}
  #site-mobile-top .streak-meter{font-size:.8rem;padding:6px 9px}
  #view-train{gap:13px}
  #app-rail #view-train .trainer-heading{padding:16px 14px 12px;isolation:isolate;background-position:right top;background-size:auto 76%;border-radius:min(var(--r),18px)}

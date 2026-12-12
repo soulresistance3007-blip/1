@@ -552,6 +552,7 @@
 <link rel="stylesheet" href="./workbook/themes.css">
 <link rel="stylesheet" href="./workbook/paper.css">
 
+<link rel="stylesheet" href="./workbook/atelier.css">
 </head>
 <body data-view="train" class="antialiased selection:bg-red-500/30 selection:text-white">
 
@@ -3533,6 +3534,7 @@
           {
             head: '1. Все правила для ТИРЕ и ДВОЕТОЧИЯ',
             items: [
+              '<b>Как записать ответ.</b> Разметь каждое предложение по функции знака. Если совпали правила в двух разных группах, выбери любую одну группу целиком. Например, для двух СПП (1, 4) и двух ССП (2, 5) подойдут 14 или 25. Объединять их в 1245 нельзя.',
               '<b>ТИРЕ:</b> 1) подлежащее–сказуемое; 2) приложение (в конце или с двух сторон); 3) БСП; 4) неполное предложение (пропуск слова); 5) обобщающее слово ПОСЛЕ ОЧП; 6) прямая речь; 7) вставная конструкция.',
               '<b>ДВОЕТОЧИЕ (всего 3 правила!):</b> 1) БСП; 2) обобщающее слово ПЕРЕД ОЧП; 3) прямая речь.'
             ]
@@ -4213,8 +4215,7 @@
       clearSprintTimer();
       taskChecked = true;
       const userAns = [...selectedDigits].sort((a, b) => a - b).join('');
-      const rightAns = [...currentTask.answer].sort((a, b) => a - b).join('');
-      const isCorrect = userAns === rightAns;
+      const isCorrect = acceptsAnswer(currentTask,userAns);
 
       if (isCorrect) {
         playTone('ok');
@@ -4250,6 +4251,7 @@
             </div>
           </div>
         `;
+        if(currentTask?.num===21)container.insertAdjacentHTML('beforeend',analysisReview(currentTask,selectedDigits.join('')));
         document.getElementById('btn-restart-sprint').addEventListener('click', () => {
           playTone('tap'); sprintHearts = 3; sprintScore = 0; sprintOver = false; updateSprintHud(); pickNextTask();
         });
@@ -4281,8 +4283,8 @@
       }
 
       const userAnsStr = [...selectedDigits].sort((a, b) => a - b).join('');
-      const rightAnsStr = [...currentTask.answer].sort((a, b) => a - b).join('');
-      const isCorrect = taskChecked && !wasTimeout && userAnsStr === rightAnsStr;
+      const rightAnsStr = answerLabel(currentTask);
+      const isCorrect = taskChecked && !wasTimeout && acceptsAnswer(currentTask,userAnsStr);
 
       let html = `
         ${rematch ? `<div class="study-rematch" role="status">${taskChecked && rematch.index === 2
@@ -4338,6 +4340,8 @@
           `;
         });
         html += `</div>`;
+      } else if (taskChecked && currentTask.num === 21) {
+        html += analysisReview(currentTask,userAnsStr);
       } else if (taskChecked) {
         html += `<div class="space-y-1.5 pt-1">`;
         currentTask.rows.forEach(r => {
@@ -5756,7 +5760,7 @@
 
     function kimAnswerMatches(task, raw) {
       return /^\d+$/.test(raw) &&
-        [...raw].sort().join('') === [...task.answer].sort((a, b) => a - b).join('');
+        acceptsAnswer(task,raw);
     }
 
     function requestKimSubmit() {
@@ -5785,7 +5789,7 @@
 
       v.tasks.forEach(t => {
         const userVal = v.userAnswers[t.num] || '';
-        const normRight = [...t.answer].sort((a,b)=>a-b).join('');
+        const normRight = answerLabel(t);
         const isOk = v.checked && kimAnswerMatches(t, userVal);
 
         html += `<div id="kim-task-${t.num}" tabindex="-1" aria-labelledby="kim-task-title-${t.num}" class="exam-question pt-4 border-t border-slate-300 first:border-t-0 space-y-3">`;
@@ -5830,7 +5834,8 @@
         `;
 
         // Detailed Explanation after checking
-        if (v.checked) {
+        if (v.checked && t.num===21) html+=analysisReview(t,userVal);
+        else if (v.checked) {
           html += `
             <div class="mt-2 p-3 rounded border ${isOk ? 'border-emerald-300 bg-emerald-50/70' : 'border-red-300 bg-red-50/80'} font-sans text-xs text-slate-800 space-y-1.5">
               <div class="font-extrabold uppercase tracking-wider text-[11px] ${isOk ? 'text-emerald-800' : 'text-red-800'}">Разбор задания №${t.num}:</div>
@@ -5989,7 +5994,7 @@
       const score = outcomes.length - failedTasks.length;
       const pct = Math.round(score / outcomes.length * 100);
       const rowsHtml = outcomes.map(({ task, raw, ok }) => {
-        const correct = [...task.answer].sort((a, b) => a - b).join('');
+        const correct = answerLabel(task);
         return `
           <tr class="border-b border-slate-800 hover:bg-slate-800/50">
             <td class="py-2 px-2.5 font-mono font-bold text-white"><button type="button" data-result-jump="${task.num}" class="underline underline-offset-2" aria-label="Разбор задания ${task.num}">№${task.num}</button></td>
@@ -7499,7 +7504,7 @@
 
       function sectionComplete(num,index) {
         const saved = sectionAnswers(num,index);
-        return courseUnits[num][index].drills.every((drill,j)=>drill[1]===saved[j]);
+        return courseUnits[num][index].drills.every((drill,j)=>drill[1]===saved[j] || !!drill[3]?.includes(saved[j]));
       }
 
       function sectionAnswers(num, index) {
@@ -7514,14 +7519,14 @@
         const examples = unit.examples.map(([signal, example]) =>
           '<div><dt>' + esc(signal) + '</dt><dd>' + esc(example) + '</dd></div>').join('');
         const drills = unit.drills.map(([prompt, key, why], i) => {
-          const passed = saved[i] === key;
+          const passed = saved[i] === key || !!unit.drills[i][3]?.includes(saved[i]);
           const options = /^\d+$/.test(key) ? [] :
             [...new Set(key.split('').flatMap(symbol=>[...(['аеёиоуыэюя','зс','ъь'].find(set=>set.includes(symbol))||symbol)]))];
           const keyboard = options.length ? '<div class="letter-board">'+options.map(ch=>'<button type="button" data-insert="'+ch+'">'+ch.toUpperCase()+'</button>').join('')+'<button type="button" data-insert="" aria-label="Стереть букву">⌫</button></div>':'';
           return '<form class="unit-drill" data-drill="' + i + '"><label for="drill-' + i + '">' + esc(prompt) + '</label>' + keyboard +
             '<div class="answer-line"><input id="drill-' + i + '" name="answer" required maxlength="45" autocomplete="off" ' +
             (/^\d+$/.test(key) ? 'inputmode="numeric" ' : 'autocapitalize="off" ') +
-            'aria-describedby="feedback-' + i + '" value="' + (passed ? esc(key) : '') + '"><button class="study-button" data-unit-check>Проверить</button></div>' +
+            'aria-describedby="feedback-' + i + '" value="' + (passed ? esc(saved[i]) : '') + '"><button class="study-button" data-unit-check>Проверить</button></div>' +
             '<p class="drill-feedback" id="feedback-' + i + '" role="status">' + (passed ? 'Верно. ' + esc(why) : '') + '</p></form>';
         }).join('');
         return '<article class="unit-sheet"><div class="unit-rule"><h4>' + esc(unit.title) + '</h4><p>' + esc(unit.rule) + '</p>' +
@@ -7539,10 +7544,10 @@
         if (!form || !lesson) return;
         event.preventDefault();
         const num = lesson[0], index = lessonPage - 1, i = Number(form.dataset.drill);
-        const [, key, why] = courseUnits[num][index].drills[i];
+        const [, key, why, alternatives=[]] = courseUnits[num][index].drills[i];
         const raw = form.elements.answer.value.toLocaleLowerCase('ru').replace(/[\s,;.–—-]+/g, '');
         const answer = /^\d+$/.test(key) ? [...raw].sort().join('') : raw;
-        const passed = answer === key;
+        const passed = answer === key || alternatives.includes(answer);
         const feedback = form.querySelector('.drill-feedback');
         form.dataset.result = passed ? 'ok' : 'retry';
         const firstMistake = [...key].findIndex((ch,j)=>answer[j]!==ch);
@@ -7551,7 +7556,7 @@
         feedback.textContent = passed ? 'Верно. ' + why : prompt+' '+why;
         if (passed) {
           const saved = sectionAnswers(num, index);
-          saved[i] = key;
+          saved[i] = answer;
           try { localStorage.setItem('orfo-practice-v2-' + num + '-' + index, JSON.stringify(saved)); } catch {}
         }
         playTone(passed ? 'ok' : 'err');
@@ -8052,9 +8057,12 @@
 <script src="./expert/passages.js"></script>
 <script src="./expert/syntax.js"></script>
 <script src="./expert/cases.js"></script>
+<script src="./expert/atlas.js"></script>
+<script src="./expert/answers.js"></script>
 <script src="./expert/engine.js"></script>
 <script src="./workbook/units.js"></script>
 <script src="./workbook/seminars.js"></script>
 <script src="./workbook/study.js?v=atlas"></script>
-<script src="./workbook/edition.js?v=atlas"></script></body>
+<script src="./workbook/atelier.js"></script>
+<script src="./workbook/edition.js?v=atelier"></script></body>
 </html>
