@@ -1,9 +1,9 @@
 const prefix = 'orfo-shell-v1-';
-const cacheName = prefix + 'full26-1';
+const cacheName = prefix + 'reader27-2';
 const scope = new URL(self.registration.scope);
 const home = new URL('index.html', scope).href;
 const assets = [
-  'expert/corpus.js','expert/complete.js','workbook/full.js','workbook/full.css',
+  'expert/corpus.js','expert/complete.js','workbook/words27.js','workbook/lessons27.js','workbook/chapters27.js','workbook/reader27.js','workbook/reader27.css','workbook/full.css',
   'workbook/night.css','workbook/atelier.css','workbook/atelier.js',
   ...Array.from({length:16},(_,i)=>`workbook/scenes/${i}.svg`),
   "workbook/interface.css", "workbook/paper.css", "workbook/themes.css", "workbook/types.css", "workbook/fonts/jetbrains-mono-cyrillic-wght-normal.woff2", "workbook/fonts/manrope-cyrillic-wght-normal.woff2", "workbook/fonts/jetbrains-mono-latin-wght-normal.woff2", "workbook/fonts/pt-serif-latin-400-normal.woff2", "workbook/fonts/pt-serif-latin-700-normal.woff2", "workbook/fonts/pt-serif-cyrillic-700-normal.woff2", "workbook/fonts/manrope-latin-wght-normal.woff2", "workbook/fonts/pt-serif-cyrillic-400-normal.woff2","workbook/fonts/ui.woff", "workbook/fonts/inter-latin.woff2", "workbook/fonts/lora-cyrillic.woff2", "workbook/fonts/inter-cyrillic.woff2", "workbook/fonts/lora-latin.woff2", "workbook/fonts.css", "workbook/study.css", "workbook/study.js", "workbook/seminars.js",

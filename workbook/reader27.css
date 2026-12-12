@@ -1,0 +1,78 @@
+/* One column on phones, a margin for the rule name on wider pages. */
+.reader27,.lex27,.extra27{color:var(--ink);font:400 1rem/1.65 Inter,sans-serif;overflow-wrap:anywhere;min-width:0;text-align:start}
+#master-dialog article.reader27{display:block;padding:clamp(16px,3.6vw,34px);border:1px solid var(--edge);border-radius:var(--r);background:var(--panel)}
+#master-dialog article.reader27>.unit-rule{padding:0;display:block;background:none;color:inherit;border:0}
+.reader27 :is(h4,h5),.lex27 :is(h4,h5),.extra27 h4{color:var(--ink);font-family:var(--display);font-weight:800;text-wrap:balance;line-height:1.32;margin:.25rem 0 .7rem}
+.reader27 h4,.lex27 h4{font-size:clamp(1.22rem,2.6vw,1.62rem)}
+.reader27>h4:not(:first-of-type){margin-top:1.8rem}
+.reader27 h5,.lex27 h5{font-size:1.05rem}
+.reader27 small,.lex27 small{color:var(--quiet);font:700 .76rem/1.45 Inter,sans-serif;letter-spacing:.025em}
+.reader27 p,.lex27 p{margin:.45em 0}
+.reader27 .problem27,.reader27 .eg27,.reader27 .solved27>p:first-of-type{font:500 1.09rem/1.6 var(--serif,Georgia,serif)}
+.reader27 .problem27{margin:.9rem 0}
+.reader27 .accent27,.lex27 .accent27{font-weight:800;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.reader27 :is(summary,button),.lex27 :is(summary,button),.extra27 summary{cursor:pointer;touch-action:manipulation}
+.reader27 summary,.lex27 summary,.extra27 summary{font-weight:700;color:var(--accent);line-height:1.4;min-height:42px;padding:.64rem 0}
+.why27,.contents27,.extra27{border-top:1px solid var(--edge);margin:.6rem 0}
+.why27 p{border-left:3px solid var(--accent);padding:.4rem 0 .4rem .9rem}
+.extra27 li,.algorithm27 li{margin:.7rem 0}
+.extra27 h4{margin-top:1.6rem}
+.extra27 ul,.algorithm27{list-style:disc;padding-left:1.2rem}
+.algorithm27{list-style:decimal}
+.algorithm27 li::marker{font-weight:800;color:var(--accent)}
+.table27{margin:1.1rem 0 1.4rem}
+.table27>div{border-top:1px solid var(--edge);padding:1.1rem 0;display:grid;gap:.5rem;align-items:start}
+.table27>div:last-child{border-bottom:1px solid var(--edge)}
+.table27 dt,.pairs27 dt{font-weight:800;line-height:1.4;color:var(--accent)}
+.table27 dd>p{margin:0}
+.table27 .eg27{margin-top:.75rem;border-left:3px solid var(--accent);background:var(--tint);border-radius:0 var(--small) var(--small) 0;padding:.82rem 1rem}
+.reader27 .unit-case,.solved27,.lex27,.check27,.demo27{margin:1.2rem 0;padding:clamp(.8rem,2vw,1.4rem);border-radius:var(--small);border:1px solid var(--edge);background:var(--panel)}
+.reader27 .unit-practice{padding:1.1rem 0}
+.reader27 .unit-case,.solved27,.check27{background:var(--tint)}
+.reader27 .unit-case{margin-inline:0}
+.reader27 .go27,.sources27 a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+.sources27{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.9rem;margin-top:1.7rem;padding-top:1rem;border-top:1px solid var(--edge);font-size:.87rem}
+.quick27{display:flex;gap:.45rem;flex-wrap:wrap}
+:is(.quick27,.check27,.demo27,.lex27) button,.lex27 input,.lex27 select{background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:var(--small);padding:.65rem .85rem;font-size:1rem;font-weight:600;min-height:44px;line-height:1.4;max-width:100%}
+.quick27 button{font-size:.86rem;flex:1 1 auto}
+:is(.demo27,.lex27,.check27) button:not([hidden]),.lex27 :is(input,select){display:block;width:100%;min-width:0;text-align:left;margin:.45rem 0}
+.lex27 :is(input,select){font-weight:500}
+:is(.quick27 button:first-child,.demo27 button[data-grade27],.lex27 button[data-next],.demo27 button[aria-pressed=true]){background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent)}
+:is(.demo27,.check27,.lex27) button[data-state]{opacity:1;cursor:default}
+:is(.demo27,.check27,.lex27) button[data-state=yes]{background:var(--good-bg,#e2f7ea);color:var(--positive,#125435);border-color:currentColor}
+:is(.demo27,.check27,.lex27) button[data-state=no]{background:var(--bad-bg,#ffeded);color:var(--negative,#862937);border-color:currentColor}
+:is(.demo27,.check27,.lex27) button:hover:not(:disabled){border-color:var(--accent)}
+:is(.demo27,.check27,.lex27) [role=status]:not(:empty){padding:.6rem 0;font-weight:500}
+.lex27 details{border-top:1px solid var(--edge)}
+.lex27 .entries27{max-height:min(55dvh,34rem);overflow:auto;margin:.75rem 0;padding:0 .3rem .4rem 0;scrollbar-color:var(--accent) var(--tint)}
+.lex27 .entries27 h5{margin:1.1rem 0 .5rem}
+.wordgrid27{display:flex;gap:.45rem;flex-wrap:wrap}
+.wordgrid27 span{background:var(--tint);padding:.3rem .62rem;border-radius:6px;font:500 1.08rem/1.5 var(--serif)}
+.pairs27{border-bottom:1px solid var(--edge);padding:.75rem 0}
+.pairs27>div+div{margin-top:.55rem}
+.pairs27 dd{font-size:.96rem}
+.vowel27{font:700 clamp(1.2rem,5vw,1.8rem)/1.85 var(--serif);padding-block:.35rem;text-align:center;overflow-wrap:anywhere}
+.lex27 .vowel27 button[data-guess]{display:inline-block;text-align:center;width:auto;padding:0 .18em;min-width:1.15em;min-height:40px;margin:0 1px;font:inherit;border-radius:6px;background:var(--tint);border-bottom:2px solid var(--accent)}
+.lex27 .vowel27 button[data-state=yes]{box-shadow:inset 0 -4px var(--positive,#168445);border-color:var(--positive,#168445)}
+.game27 .hint27{color:var(--quiet);font-size:.85rem}
+@media(min-width:720px){
+ .table27>div{grid-template-columns:minmax(9rem,1fr) minmax(0,3fr);gap:1.6rem}
+ .pairs27>div{display:grid;grid-template-columns:1fr 2fr;gap:1rem}
+ .quick27 button{flex-grow:0}
+ .lex27 .collection27 :is(input,select){display:inline-block;width:48%;margin-right:1%}
+}
+@media(max-width:480px){
+ #master-dialog .reader27 .unit-drill .answer-line{display:flex;flex-wrap:wrap}
+ #master-dialog .reader27 .unit-drill .answer-line input{min-width:0;flex:1 1 100px}
+ #master-dialog .reader27 .unit-drill .answer-line button{flex:1 1 110px}
+ #master-dialog .reader27 .unit-index button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+ .reader27 .lex27,.reader27 .check27,.reader27 .demo27{padding:.85rem;margin-inline:-.3rem}
+}
+
+#master-content>.lex27{margin-inline:0}
+#master-dialog .reader27 .lesson-no{display:inline-block}
+#master-dialog .reader27 .unit-rule p{line-height:1.65}
+.lex27 .game27 .vowel27 button{min-width:1.44em}
+button[data-state=yes]::after{content:' ✓'}
+button[data-state=no]::after{content:' ×'}
+.vowel27 button[data-state]::after{content:none}

@@ -555,6 +555,7 @@
 <link rel="stylesheet" href="./workbook/atelier.css">
 <link rel="stylesheet" href="./workbook/night.css">
 <link rel="stylesheet" href="./workbook/full.css">
+<link rel="stylesheet" href="./workbook/reader27.css">
 </head>
 <body data-view="train" class="antialiased selection:bg-red-500/30 selection:text-white">
 
@@ -577,7 +578,7 @@
     <!-- ==================== TAB 1: TRAINER (ШТУРМ) ==================== -->
     <section id="view-train">
       <div class="trainer-heading">
-        <div class="trainer-label">Русский язык <i></i> ЕГЭ 1–26</div>
+        <div class="trainer-label">ЕГЭ-2027 <i></i> Русский язык</div>
         <div class="hero-name"><h1>Штурм</h1><button id="site-help" type="button" aria-label="Инструкция по сайту">?</button></div>
         <div id="study-modes" role="group" aria-label="Режим тренировки"><button type="button" class="mode-btn" data-mode="classic" title="Без таймера, с разбором решения"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-notebook-pen"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg><span>Разбор</span></button><button type="button" class="mode-btn" data-mode="sprint" title="45 секунд на задание, 3 жизни"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-timer"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /> </svg><span>Спринт</span></button><button type="button" class="mode-btn" data-mode="mistakes" title="Повторить задания из банка ошибок"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-bookmark"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /> </svg><span>Ошибки</span><small id="mistakes-badge-sub"></small></button></div>
       </div>
@@ -1021,7 +1022,7 @@
   <dialog id="master-dialog" aria-labelledby="master-title">
     <div class="master-page">
       <header class="master-header">
-        <h2 id="master-title">Мастерская ЕГЭ</h2>
+        <h2 id="master-title">Курс ЕГЭ-2027</h2>
         <form method="dialog"><button type="submit" class="study-button">Закрыть</button></form>
       </header>
       <nav class="master-tabs" aria-label="Разделы мастерской">
@@ -4669,24 +4670,18 @@
             <h3 class="font-black text-base text-white">${guide.title}</h3>
             <button id="btn-drill-from-guide" type="button" class="tap-btn shrink-0 px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-extrabold">Тренировать →</button>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-slate-800/80">
+          ${rule27(Number(activeGuideNum))}
+          <details class="extra27"><summary>Дополнительные пояснения и примеры</summary>
           ${workedCase(activeGuideNum)}
-          ${guide.sections.map(sec => `
-            <div class="space-y-2 p-3.5 rounded-xl bg-obsidian/60 border border-slate-800/80">
-              <h4 class="font-extrabold text-xs uppercase tracking-wider text-amber-400">${sec.head}</h4>
-              <div class="space-y-2">
-                ${sec.items.map(it => `<div class="text-xs sm:text-sm text-slate-200 leading-relaxed flex items-start gap-2"><span class="text-red-400 font-bold shrink-0">•</span><span>${it}</span></div>`).join('')}
-              </div>
-            </div>
-          `).join('')}
-          </div>
+          ${guide.sections.map(sec => `<section><h4>${sec.head}</h4><ul>${sec.items.map(it=>`<li>${it}</li>`).join('')}</ul></section>`).join('')}
+          </details>
         </div>
       `;
       document.getElementById('btn-drill-from-guide').addEventListener('click', () => {
         playTone('tap');
         switchTab('train');
+        selectedTaskFilter=String(activeGuideNum);
         setTrainMode('classic');
-        setTaskFilter(String(activeGuideNum));
       });
 
       // Render filtered etymology list
@@ -7537,7 +7532,7 @@
         const routeButton = (r,label) => '<button type="button" class="study-button" data-course-lesson="'+r.num+'" data-resume="'+r.step+'">'+label+'</button>';
         const total = routes.filter(r=>r.mastered).length;
         content.innerHTML = '<article class="course-welcome"><div><small>Освоено номеров · '+total+' из 26</small><h3 tabindex="-1">'+
-          (next.due?'Пора повторить':total===26?'Все номера пройдены':'Курс по русскому языку')+'</h3></div>'+
+          (next.due?'Пора повторить':total===26?'Все номера пройдены':'Русский язык · ЕГЭ-2027')+'</h3></div>'+
           routeButton(next,(next.due?'Повторить':next.completed?'Продолжить':'Начать')+' №'+next.num+' →')+'</article>'+
           [1,4,9,16,22].map(first=>'<section class="course-group"><h4>'+(blockLabels[first])+'</h4><div class="master-grid">'+
           routes.filter(r=>blockStart(r.num)===first).map(r=>{
@@ -7560,8 +7555,6 @@
 
       function unitCard(unit, num, index) {
         const saved = sectionAnswers(num, index);
-        const examples = unit.examples.map(([signal, example]) =>
-          '<div><dt>' + esc(signal) + '</dt><dd>' + esc(example) + '</dd></div>').join('');
         const drills = unit.drills.map(([prompt, key, why], i) => {
           const passed = saved[i] === key || !!unit.drills[i][3]?.includes(saved[i]);
           const options = addedLessons[num] || /^\d+$/.test(key) ? [] :
@@ -7573,10 +7566,7 @@
             'aria-describedby="feedback-' + i + '" value="' + (passed ? esc(saved[i]) : '') + '"><button class="study-button" data-unit-check>Проверить</button></div>' +
             '<p class="drill-feedback" id="feedback-' + i + '" role="status">' + (passed ? 'Верно. ' + esc(why) : '') + '</p></form>';
         }).join('');
-        return '<article class="unit-sheet"><div class="unit-rule"><h4>' + esc(unit.title) + '</h4><p>' + esc(unit.rule) + '</p>' +
-          '<dl class="unit-pairs">' + examples + '</dl></div><section class="unit-case"><h5>Разбор примера</h5><blockquote>' +
-          esc(unit.caseText) + '</blockquote><ol>' + unit.steps.map(step => '<li>' + esc(step) + '</li>').join('') +
-          '</ol></section><section class="unit-practice"><h5>Теперь самостоятельно</h5>' + drills + '</section></article>';
+        return unit27(unit,num,index,drills);
       }
 
       dialog.addEventListener('input', event=>{
@@ -7595,7 +7585,7 @@
         const feedback = form.querySelector('.drill-feedback');
         form.dataset.result = passed ? 'ok' : 'retry';
         const firstMistake = [...key].findIndex((ch,j)=>answer[j]!==ch);
-        const prompt = /^\d+$/.test(key) ? 'Проверь набор номеров.' :
+        const prompt = addedLessons[num] ? 'Проверь ход решения.' : /^\d+$/.test(key) ? 'Проверь набор номеров.' :
           firstMistake<0 ? 'В ответе есть лишние буквы.' : 'Проверь букву в позиции '+(firstMistake+1)+'.';
         feedback.textContent = passed ? 'Верно. ' + why : prompt+' '+why;
         if (passed) {
@@ -7618,7 +7608,7 @@
         const practicePage = examplePage + 1;
         const missed = sections.findIndex((_,i)=>!sectionComplete(num,i));
         const incompleteStep = missed>=0 ? missed+1 : !workshopSummary(num).complete ? workshopPage : 0;
-        const pages = ['План урока', ...sections.map(unit => unit.title), 'Практикум · '+workshops[num].title, 'Разбор смешанного примера', 'Проверка по всему номеру'];
+        const pages = ['Теория и разбор', ...sections.map(unit => unit.title), 'Практикум · '+workshops[num].title, 'Разбор смешанного примера', 'Проверка по всему номеру'];
         const link = (index, label) => '<button type="button" class="study-button" data-lesson-page="'+index+'">'+esc(label)+'</button>';
         const outline = pages.map((label,i) => {
           const section = sections[i-1];
@@ -7631,9 +7621,9 @@
         if (lessonPage < practicePage) {
           let material;
           if (!lessonPage) {
-            material = '<article class="master-card textbook"><h4>'+esc(goal)+'</h4><p>'+esc(explanation)+'</p><h5>Порядок решения</h5><ol class="step-list">'+steps.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol><h5>Темы урока</h5><ol class="unit-index">'+outline+'</ol></article>';
+            material = read27(num,steps,outline);
           } else if (lessonPage === workshopPage) {
-            material = workshopView(num)+(num===4?stressDrill():"")+labLinks(num)+'<p><a class="study-button" href="?train='+num+'" target="_blank" rel="noopener">Решить задание №'+num+' в Штурме ↗</a></p>';
+            material = workshopView(num)+lexicon27(num)+labLinks(num)+'<p><a class="study-button" href="?train='+num+'" target="_blank" rel="noopener">Решить задание №'+num+' в Штурме ↗</a></p>';
           } else if (lessonPage === examplePage) {
             material = '<article class="master-card textbook">'+compareCases(num)+'<h4>Разбери самостоятельно</h4><blockquote>'+esc(scenario)+'</blockquote><p>'+esc(hint)+'</p><details class="course-detail"><summary>Сверить ход решения</summary><p>'+esc(solution)+'</p></details><details class="course-detail"><summary>Справочник по заданию №'+num+'</summary>'+
               FULL_GUIDES[num].sections.map(part=>'<section><h5>'+part.head+'</h5><ul class="lesson-rules">'+part.items.map(item=>'<li>'+item+'</li>').join('')+'</ul></section>').join('')+'</details></article>';
@@ -7695,7 +7685,7 @@
 
       if (coursePage) {
         document.body.classList.add('course-window');
-        document.title = 'Мастерская · Курс ЕГЭ 1–26';
+        document.title = 'Мастерская · ЕГЭ-2027 · № 1–26';
         progress = loadMasterProgress();
         restoreMasterExam();
 
@@ -8085,7 +8075,7 @@
           localStorage.removeItem(SEEN_PRACTICE_KEY);
           localStorage.removeItem(masterKey);
           localStorage.removeItem(masterExamKey);
-          Object.keys(localStorage).filter(key => (key.startsWith('orfo-practice-v2-') || key.startsWith('orfo-workshop-') || key.startsWith('orfo-fixed-full-'))).forEach(key => localStorage.removeItem(key));
+          Object.keys(localStorage).filter(key => (key.startsWith('orfo27-') || key.startsWith('orfo-practice-v2-') || key.startsWith('orfo-workshop-') || key.startsWith('orfo-fixed-full-'))).forEach(key => localStorage.removeItem(key));
         } catch {}
         state = defaultState(); blitzStreak = 0; saveState(); updateHeader(); renderProfile();
         selectedTaskFilter='mix';
@@ -8108,11 +8098,14 @@
 <script src="./expert/atlas.js"></script>
 <script src="./expert/scoring26.js"></script>
 <script src="./expert/corpus.js"></script>
+<script src="./workbook/words27.js"></script>
 <script src="./expert/complete.js"></script>
 <script src="./expert/deck26.js"></script>
 <script src="./workbook/units.js"></script>
 <script src="./workbook/seminars.js"></script>
-<script src="./workbook/full.js"></script>
+<script src="./workbook/lessons27.js"></script>
+<script src="./workbook/chapters27.js"></script>
+<script src="./workbook/reader27.js"></script>
 <script src="./workbook/study.js?v=atlas"></script>
 <script src="./workbook/atelier.js"></script>
 <script src="./workbook/edition.js?v=atelier"></script></body>
