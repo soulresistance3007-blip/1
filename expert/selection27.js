@@ -3,7 +3,7 @@
 const expertNumbers = Array.from({length:26}, (_, i) => i + 1);
 const expertTag = 'ЭКСТРА · АВТОРСКИЙ ПРОТОТИП';
 const fixedExpertCount = 10;
-const expertEdition = 3;
+const expertEdition = 4;
 const existingByNumber = {15:TASKS_15, 17:TASKS_17, 18:TASKS_18, 19:TASKS_19, 20:TASKS_20, 21:TASKS_21};
 const signRules = {
   R:'Запятые выделяют обращение.',
@@ -206,6 +206,14 @@ for(const n of expertNumbers){
   const unique=new Set();
   const fresh=q=>{const key=exerciseKey(q);if(unique.has(key))return false;unique.add(key);return true};
   hard=hard.filter(fresh);normal=normal.filter(fresh);
+  gradePool(n,hard);
+  if(n>=4&&n<=22){
+    // Leave the numbered exams stable. Move the weakest tail out of random exams.
+    const extra=hard.slice(10).sort((a,b)=>challengeScores.get(a)-challengeScores.get(b));
+    const drop=new Set(extra.slice(0,Math.max(0,Math.min(extra.length-40,Math.floor(extra.length*.15)))));
+    for(const q of drop){q.level='ordinary';normal.push(q)}
+    hard=hard.filter(q=>!drop.has(q));
+  }
   for(let k=0;k<10;k++)fixedPapers[k].push(hard[k]);
   pools26[n]={expert:hard.slice(10),ordinary:normal};
 }
@@ -248,14 +256,15 @@ async function drawExercises(numbers,level,{one=false,valid=()=>true}={}){
      if(exam)for(const group of [[1,2,3],[23,24,25,26]]){
        const available=candidates.get(group[0]).filter(q=>group.every(n=>candidates.get(n).some(t=>t.src===q.src)));
        if(!available.length)return tx.abort();
-       const source=available[Math.floor(Math.random()*available.length)].src;
+       const source=(level==='expert'?strongest(available,group):available[Math.floor(Math.random()*available.length)]).src;
        for(const n of group)candidates.set(n,candidates.get(n).filter(t=>t.src===source));
      }
      const touched=new Set();
      for(const n of numbers){
       const arr=candidates.get(n);
       if(!arr.length){if(one)continue;return tx.abort()}
-      const [q]=arr.splice(Math.floor(Math.random()*arr.length),1);
+      const index=level==='expert'?arr.indexOf(strongest(arr)):Math.floor(Math.random()*arr.length);
+      const [q]=arr.splice(index,1);
       records.get(n).used.push(exerciseKey(q));touched.add(n);
       result.push({...q,level});
       if(one)break;

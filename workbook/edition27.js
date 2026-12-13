@@ -69,11 +69,19 @@ function renderRoom(mode,initial=true){
   palette.querySelector('h2').textContent=mode==='theme'?'Темы оформления':'Мой аватар';
   if (mode === 'sounds') {
     palette.querySelector('h2').textContent = 'Звуки интерфейса';
-    bodyBox.innerHTML = '<fieldset class="sound-desk"><legend>Общий набор для всех тем</legend><label>Громкость <input id="sound-level" type="range" min="0" max="100" value="'+Math.round(soundLevel()*100)+'"></label>'+['Нажатие','Переход','Верный ответ','Ошибка'].map((v,i)=>'<button class="study-button" data-audition="'+i+'">'+v+'</button>').join('')+'</fieldset>';
+    const pick=readIndex('pack',editions.length+1);
+    bodyBox.innerHTML = `<fieldset class="sound-desk"><legend>Звуки · ${editions[soundPack()][0]}</legend>
+    <label>Набор звуков<select id="choose-pack"><option value="0">Вместе с темой</option>${editions.map(([name],i)=>'<option value="'+(i+1)+'">'+name+'</option>').join('')}</select></label>
+    <small id="pack-about">${soundNotes[soundPack()]}</small>
+    <label>Громкость <output id="vol-label">${Math.round(soundLevel()*100)}%</output><input id="sound-level" type="range" min="0" max="100" value="${Math.round(soundLevel()*100)}"></label>
+    <strong>Послушать</strong>
+    ${['Нажатие','Переход','Верный ответ','Ошибка'].map((v,i)=>'<button class="study-button" data-audition="'+i+'">▷ '+v+'</button>').join('')}
+    <small role="status" id="sound-notice">${state.soundEnabled?'':'Звук выключен. Доступно только прослушивание.'}</small></fieldset>`;
+    bodyBox.querySelector('select').value=pick;
     return;
   }
   if (mode === 'theme') {
-    bodyBox.innerHTML = '<div class="theme-grid">'+editions.map((_,i)=>themeButton(i)).join('')+'</div>';
+    bodyBox.innerHTML = '<button class="study-button" data-room="sounds">♫ Звуки · '+editions[soundPack()][0]+'</button><div class="theme-grid">'+editions.map((_,i)=>themeButton(i)).join('')+'</div>';
     return;
   }
   bodyBox.innerHTML=atelier.edit(look,initial);
@@ -111,6 +119,15 @@ document.addEventListener('input',event=>{
   document.querySelector('#wardrobe strong').textContent=name.trim()||atelier.names[look.face];
 });
 const soundBank=new Map();
+const soundNotes=['Мягкое фортепиано','Газетная бумага, перелистывание и печать','Взмах шёлка, ветер и струна','Плавное скольжение синтезатора','Волны и пузырьки','Листья и деревянная флейта','Штрихи графита','Переливы стекла','Глиняный сосуд и кисть','Далёкий хор','Электропиано и бас','Диафрагма и протяжка плёнки','Капли сока','Сгиб бумаги и щипок струны','Прибой и дальний гудок','Мягкое покачивание магнитной ленты'];
+function soundPack(){const choice=readIndex('pack',editions.length+1);return choice?choice-1:edition}
+bodyBox.addEventListener('change',e=>{
+  if(e.target.id!=='choose-pack')return;
+  storeIndex('pack',e.target.value);
+  bodyBox.querySelector('legend').textContent='Звуки · '+editions[soundPack()][0];
+  bodyBox.querySelector('#pack-about').textContent=soundNotes[soundPack()];
+  playTone('nav');
+});
 function soundLevel() {
   try {
     const raw = localStorage.getItem('orfo-level');
@@ -119,20 +136,21 @@ function soundLevel() {
   } catch { return .65; }
 }
 document.addEventListener('input',event=>{
-  if(event.target.id==='sound-level'){try{localStorage.setItem('orfo-level',event.target.value)}catch{}}
+  if(event.target.id==='sound-level'){bodyBox.querySelector('#vol-label').textContent=event.target.value+'%';try{localStorage.setItem('orfo-level',event.target.value)}catch{}}
 });
 let cueSerial=0,playing;
 async function editionSound(ctx,type,preview = false){
   if (!['tap','nav','ok','err'].includes(type)) return;
   const serial = ++cueSerial;
+  const key=soundPack()+'-'+type;
   try {
-    if (!soundBank.has(type)) {
-      soundBank.set(type, fetch('./workbook/sounds/' + type + '.wav').then(response => {
+    if (!soundBank.has(key)) {
+      soundBank.set(key, fetch('./workbook/sounds/packs/' + key + '.wav').then(response => {
         if (!response.ok) throw Error('audio');
         return response.arrayBuffer();
       }).then(bytes => ctx.decodeAudioData(bytes)));
     }
-    const buffer = await soundBank.get(type);
+    const buffer = await soundBank.get(key);
     if (serial !== cueSerial || (!state.soundEnabled && !preview)) return;
     const at = ctx.currentTime;
     if (playing) playing.gain.gain.setTargetAtTime(.0001, at, .008);
@@ -149,7 +167,9 @@ async function editionSound(ctx,type,preview = false){
       if (playing?.source === source) playing = null;
     };
     source.start(at);
-  } catch { soundBank.delete(type); }
+  } catch { soundBank.delete(key);
+    const notice=bodyBox.querySelector('#sound-notice');
+    if(preview&&notice)notice.textContent='Не удалось загрузить звук. Попробуй ещё раз.'; }
 }
 document.addEventListener('click',()=>{window.orfoCueHandled=false},true);
 document.addEventListener('click',e=>{
@@ -157,7 +177,7 @@ document.addEventListener('click',e=>{
   if(!button||button.disabled||button.hasAttribute('data-unit-check')||window.orfoCueHandled)return;
   if(button.hasAttribute('data-audition')){
     playTone(['tap','nav','ok','err'][Number(button.dataset.audition)],true);
-  }else if(!button.closest('#btn-sound-toggle,#btn-sound-toggle-pc')){
+  }else if(!button.closest('.sound-desk,#btn-sound-toggle,#btn-sound-toggle-pc')){
     playTone(button.matches('[data-lesson-page],[data-course-next],[data-course-tab],[data-course-lesson],[data-course-home],[data-lab-kind],[data-tour-next],[data-tour-back],a[href*="course="]')?'nav':'tap');
   }
 });
@@ -199,4 +219,8 @@ function startSiteTour(){
   card.querySelector('[data-tour-next]').onclick=()=>{if(++step===steps.length)close();else show()};
   card.querySelector('[data-tour-back]').onclick=()=>{step--;show()};
   document.addEventListener('keydown',escape);show();
+}
+function silenceCue(){
+  ++cueSerial;
+  if(playing)playing.gain.gain.setTargetAtTime(.0001,audioCtx.currentTime,.008);
 }

@@ -1,3 +1,6 @@
+The 64 current cues in packs/ are synthesized from oscillators and filtered noise. Rebuild with tools/soundscapes.py.
+
+Legacy audio (not loaded by the current player)
 Source: freedesktop sound theme 0.8
 https://deb.debian.org/debian/pool/main/s/sound-theme-freedesktop/sound-theme-freedesktop_0.8.orig.tar.bz2
 Adaptations for Орфо-жесть: mono conversion, filtering, fades, level adjustment, PCM encoding.

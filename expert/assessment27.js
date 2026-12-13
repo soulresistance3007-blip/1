@@ -3,8 +3,12 @@ const rawMode=t=>['word','numeric','match'].includes(t?.mode);
 const rawTraining=()=>rawMode(currentTask)?selectedDigits.join(''):[...selectedDigits].sort().join('');
 const normalizeEntry=s=>String(s).normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/[\s\-‐‑–—]+/g,'');
 function testAnswer(t,raw){
+ if(t.num===26){
+  // Keys list accepted orders of whole sentence numbers, never permutations of digits.
+  const numbers=String(raw).replace(/\s/g,'');
+  return /^\d+$/.test(numbers)&&t.keys.includes(numbers);
+ }
  const value=normalizeEntry(raw);
- if(t.num===26)return /^\d+$/.test(value)&&t.keys.some(k=>sortedKey(k)===sortedKey(value));
  return t.keys.some(k=>normalizeEntry(k)===value);
 }
 function examPoints(t,raw){
@@ -19,7 +23,7 @@ function passage26(t,exam){
  if(t.read==null)return '';
  const first=t.read===0?1:23;
  if(exam&&t.num!==first)return '<a class="text-back no-print" href="#reading-'+first+'">↑ К тексту</a>';
- let txt=paperTexts[t.src][t.read];
+ let txt=readingText(t);
  // Use the same paragraph numbering in the exam and in training.
  const stems=t.read===0?paperBank[2].find(x=>x.src===t.src).highlight.map(w=>w.toLowerCase()):[];
  const html=txt.split('\n').map(p=>'<p>'+escapeHtml(p)
@@ -58,10 +62,10 @@ function explain26(t){
  const esc=escapeHtml;
  const [author,source,key]=paperSources[t.src];
  let detail='';
- const evidence=paperTexts[t.src][28];
+ const evidence=t.read===28?readingText(t):'';
  if(t.mode==='match')detail=[...t.keys[0]].map((n,i)=>'<p><b>'+'АБВГД'[i]+' → '+n+'</b> · '+esc(t.num===8?t.left[i]:t.right[n-1])+'<br>'+esc(t.num===8?t.right[n-1]:t.left[i])+'</p>').join('');
  if(t.num===26||t.num===25){
-   const range=t.prompt.match(/(\d+)\s*[–—,-]\s*(\d+)/);
+   const range=t.prompt.match(/(\d+)\s*[–—−,-]\s*(\d+)/);
    let nums=[];
    if(t.num===26){
     const k=t.keys[0];const hi=range?+range[2]:100;
@@ -70,12 +74,22 @@ function explain26(t){
    }else if(range&&+range[2]-range[1]<10)nums=Array.from({length:+range[2]-range[1]+1},(_,i)=>+range[1]+i);
    detail=evidence.split(/(?=\(\d+\))/).filter(s=>nums.includes(+s.match(/^\((\d+)\)/)?.[1])).map(s=>'<p>'+esc(s)+'</p>').join('');
  }
- if(t.num===1)detail='<p>'+esc(paperTexts[t.src][0].split('\n').find(p=>p.includes('⟨…⟩'))||'').replace('⟨…⟩','<b>'+esc(t.keys[0])+'</b>')+'</p>';
+ if(t.num===1)detail='<p>'+esc(readingText(t).split('\n').find(p=>p.includes('⟨…⟩'))||'').replace('⟨…⟩','<b>'+esc(t.keys[0])+'</b>')+'</p>';
  if(t.num===4)detail='<p>Нормативное ударение в выбранных словах</p>'+t.answer.map(d=>'<p>'+d+') '+esc(t.options[d-1]).replace(/[АЕЁИОУЫЭЮЯ]/g,w=>'<b>'+w+'</b>')+'</p>').join('');
  if(t.num===6 && /исключ/i.test(t.prompt)) detail='<p>'+esc(t.body).replace(new RegExp('(?<![а-яё])'+t.keys[0]+'(?![а-яё])','i'),w=>'<del>'+w+'</del>')+'</p>';
  if(t.mode==='marks')detail='<p>'+esc(t.body.replace(/\((\d)\)/g,(_,d)=>t.num===15?(!/НН/i.test(t.prompt)===t.answer.includes(+d)?'н':'нн'):t.answer.includes(+d)?',':'').replace(/\s+,/g,',').replace(/ {2,}/g,' '))+'</p>';
- if(t.mode==='pick'&&!t.why&&!detail)detail=t.answer.map(d=>'<p><b>'+d+')</b> '+esc(t.options[d-1])+'</p>').join('');
+ if(t.mode==='pick'&&(!t.why||t.focus)&&!detail)detail=t.answer.map(d=>'<p><b>'+d+')</b> '+esc(t.options[d-1])+'</p>').join('');
  const why=t.why?esc(t.why):esc(FULL_GUIDES[t.num].sections[0].items[0].replace(/<[^>]*>/g,''));
+ if(t.focus&&t.num===2){
+  const text=readingText(t).split(/\s+/);
+  detail=t.highlight.map((word,j)=>{
+   const center=text.findIndex(token=>token.toLowerCase().replace(/[^а-яё]/gi,'')===word.toLowerCase());
+   const context=center<0?word:text.slice(Math.max(0,center-5),center+6).map((v,k)=>k===Math.min(5,center)?'<b>'+esc(v)+'</b>':esc(v)).join(' ');
+   return '<p><b>'+(j+1)+') '+(t.answer.includes(j+1)?'Подходит':'Другое значение')+'</b><br>'+context+'</p>';
+  }).join('');
+ }
+ if(t.notes?.some(Boolean))detail+='<details><summary>Пояснения к остальным пунктам</summary>'+t.notes.map(x=>x?'<p>'+esc(x)+'</p>':'').join('')+'</details>';
+ if(t.focus||t.adapted)return '<section class="review26"><h4>Проверка · № '+t.num+'</h4>'+detail+'<p>'+why+'</p><div class="no-print">Адаптация «Орфо-жесть» · <a target="_blank" rel="noopener" href="'+esc(source)+'">Исходный текст · '+esc(author)+'</a></div></section>';
  return '<section class="review26"><h4>Проверка · № '+t.num+'</h4>'+detail+'<p>'+why+'</p><div class="no-print"><a target="_blank" rel="noopener" href="'+esc(source)+'">'+esc(author)+'</a> · <a target="_blank" rel="noopener" href="'+esc(key)+'">Ключ автора ↗</a></div></section>';
 }
 function entry26(t){

@@ -556,6 +556,7 @@
 <link rel="stylesheet" href="./workbook/night.css">
 <link rel="stylesheet" href="./workbook/full.css">
 <link rel="stylesheet" href="./workbook/reader27.css">
+<link rel="stylesheet" href="./workbook/library.css">
 </head>
 <body data-view="train" class="antialiased selection:bg-red-500/30 selection:text-white">
 
@@ -756,7 +757,7 @@
     <section id="view-theory" class="hidden space-y-4">
       <div class="study-page-heading"><h1>Справочник</h1>
           <div class="master-actions">
-          <a class="study-hero-link course-launch icon-graduation-cap" href="./index.html?course=route" target="_blank" rel="noopener">Курс 1–26</a><button type="button" class="study-hero-link" data-open-master="words">История слов</button></div>
+          <a class="study-hero-link course-launch icon-graduation-cap" href="./index.html?course=route" target="_blank" rel="noopener">Курс 1–26</a><a class="study-hero-link" href="./index.html?course=route&amp;section=rules" target="_blank" rel="noopener">Общие правила</a><button type="button" class="study-hero-link" data-open-master="words">История слов</button></div>
       </div>
       <!-- Live Search + AI Orthography Analyzer -->
       <div class="bg-panel border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
@@ -1027,6 +1028,7 @@
       </header>
       <nav class="master-tabs" aria-label="Разделы мастерской">
         <button type="button" class="study-button" data-course-tab="route">Маршрут</button>
+        <button type="button" class="study-button" data-course-tab="rules">Общие правила</button>
         <button type="button" class="study-button" data-course-tab="lab">Практикум</button><button type="button" class="study-button" data-course-tab="exam">Контрольная</button>
         <button type="button" class="study-button" data-course-tab="words">История слов</button>
       </nav>
@@ -7506,6 +7508,7 @@
         dialog.querySelectorAll('[data-course-tab]').forEach(button => {
           button.setAttribute('aria-pressed', button.dataset.courseTab === tab);
         });
+        if (tab === 'rules') { openLibrary(content); return; }
         if (tab === 'words') {
           content.innerHTML = '<h3 tabindex="-1">Норма и история</h3>' + masterHistory.map(([word, kind, norm, history, check, url]) =>
             '<article class="master-card"><h4>' + esc(word) + '</h4><p><strong>Сегодня:</strong> ' + esc(norm) +
@@ -7514,7 +7517,7 @@
           return;
         }
         if (tab === 'lab') {content.innerHTML=allLabs();return} if (tab === 'exam') { renderExam(); return; }
-        if (lesson) { renderLesson(); return; }
+        if (lesson) { savePlace(lesson[0],lessonPage); renderLesson(); return; }
 
         const now = Date.now();
         const routes = masterLessons.map(([num, name]) => {
@@ -7534,7 +7537,7 @@
         content.innerHTML = '<article class="course-welcome"><div><small>Освоено номеров · '+total+' из 26</small><h3 tabindex="-1">'+
           (next.due?'Пора повторить':total===26?'Все номера пройдены':'Русский язык · ЕГЭ-2027')+'</h3></div>'+
           routeButton(next,(next.due?'Повторить':next.completed?'Продолжить':'Начать')+' №'+next.num+' →')+'</article>'+
-          [1,4,9,16,22].map(first=>'<section class="course-group"><h4>'+(blockLabels[first])+'</h4><div class="master-grid">'+
+          continueCard()+[1,4,9,16,22].map(first=>'<section class="course-group"><h4>'+(blockLabels[first])+'</h4><div class="master-grid">'+
           routes.filter(r=>blockStart(r.num)===first).map(r=>{
             const state = r.due?'К повторению':r.mastered?'Освоено':r.completed===r.total?'Осталась проверка':'Практика · '+r.completed+' из '+r.total;
             return routeButton(r,'<span class="lesson-no">'+r.num+'</span><span>'+esc(r.name)+'<small>'+state+'</small></span><span class="icon-arrow-right" aria-hidden="true"></span>');
@@ -7691,7 +7694,7 @@
 
         dialog.querySelector('form').outerHTML = '<a class="study-button" href="./index.html">В тренажёр</a>';
         const query = new URLSearchParams(location.search);
-        const section = ['exam','words','lab'].includes(query.get('section')) ? query.get('section') : 'route';
+        const section = ['exam','words','lab','rules'].includes(query.get('section')) ? query.get('section') : 'route';
         activate(section, section === 'route' ? Number(query.get('lesson')) : 0, Number(query.get('step')));
       }
       document.querySelectorAll('[data-open-master]').forEach(button => {
@@ -8049,7 +8052,7 @@
       document.getElementById('btn-sound-toggle').addEventListener('click', () => {
         state.soundEnabled = !state.soundEnabled;
         saveState(); updateHeader();
-        if (state.soundEnabled) playTone('tap');
+        if (state.soundEnabled) playTone('tap'); else silenceCue();
         showToast(state.soundEnabled ? 'Звук включён 🔊' : 'Звук выключен 🔇');
       });
 
@@ -8099,14 +8102,16 @@
 <script src="./expert/scoring26.js"></script>
 <script src="./expert/corpus.js"></script>
 <script src="./workbook/words27.js"></script>
-<script src="./expert/complete.js"></script>
-<script src="./expert/deck26.js"></script>
+<script src="./expert/focus.js"></script>
+<script src="./expert/assessment27.js"></script>
+<script src="./expert/selection27.js"></script>
 <script src="./workbook/units.js"></script>
 <script src="./workbook/seminars.js"></script>
 <script src="./workbook/lessons27.js"></script>
 <script src="./workbook/chapters27.js"></script>
 <script src="./workbook/reader27.js"></script>
+<script src="./workbook/library.js"></script>
 <script src="./workbook/study.js?v=atlas"></script>
 <script src="./workbook/atelier.js"></script>
-<script src="./workbook/edition.js?v=atelier"></script></body>
+<script src="./workbook/edition27.js"></script></body>
 </html>
