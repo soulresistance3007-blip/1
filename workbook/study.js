@@ -20,7 +20,7 @@ function resumeTraining() {
   try { draft = JSON.parse(sessionStorage.getItem(pendingKey)); } catch { return false; }
   if (!draft || draft.version !== expertEdition || draft.exerciseLevel !== exerciseLevel ||
       !expertNumbers.includes(draft.currentTask?.num) || !Array.isArray(draft.selectedDigits)) return false;
-  currentTask = draft.currentTask;
+  currentTask = refreshTask28(draft.currentTask);
   selectedTaskFilter = draft.selectedTaskFilter;
   selectedDigits = draft.selectedDigits;
   syncDifficulty();

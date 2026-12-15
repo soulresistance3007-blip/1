@@ -557,6 +557,7 @@
 <link rel="stylesheet" href="./workbook/full.css">
 <link rel="stylesheet" href="./workbook/reader27.css">
 <link rel="stylesheet" href="./workbook/library.css">
+<link rel="stylesheet" href="./workbook/desk28.css">
 </head>
 <body data-view="train" class="antialiased selection:bg-red-500/30 selection:text-white">
 
@@ -1024,9 +1025,10 @@
     <div class="master-page">
       <header class="master-header">
         <h2 id="master-title">Курс ЕГЭ-2027</h2>
+        <button type="button" class="b28" id="menu28" aria-controls="master-nav28" aria-expanded="false"><svg class="ic28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Разделы курса</button>
         <form method="dialog"><button type="submit" class="study-button">Закрыть</button></form>
       </header>
-      <nav class="master-tabs" aria-label="Разделы мастерской">
+      <nav class="master-tabs" id="master-nav28" aria-label="Разделы курса">
         <button type="button" class="study-button" data-course-tab="route">Маршрут</button>
         <button type="button" class="study-button" data-course-tab="rules">Общие правила</button>
         <button type="button" class="study-button" data-course-tab="lab">Практикум</button><button type="button" class="study-button" data-course-tab="exam">Контрольная</button>
@@ -3160,6 +3162,7 @@
 
     function practiceTaskContent(task) {
       if(task.mode) {
+        if(typeof originalKeys28!=='undefined' && originalKeys28.has(task.id))return originalKeys28.get(task.id);
         if(task.read!=null)return practiceTextKey(paperTexts[task.src][task.read]);
         if(task.mode==='match')return (task.num===8?task.right:task.left).map(practiceTextKey).sort().join('|');
         return task.options?task.options.map(practiceTextKey).sort().join('|'):practiceTextKey(task.body);
@@ -4161,7 +4164,7 @@
 
       if (rematch && rematch.index + 1 < rematch.tasks.length) {
         rematch.index++;
-        currentTask = rematch.tasks[rematch.index];
+        currentTask = refreshTask28(rematch.tasks[rematch.index]);
         renderTaskCard(false);
         return;
       }
@@ -5628,6 +5631,7 @@
         input.checked = input.value === (isTimed ? 'exam' : 'practice');
       });
       const answers = draft.userAnswers || {};
+      draft.tasks=draft.tasks.map(refreshTask28);
       showKimAttempt({
         ...draft,
         attemptId: draft.attemptId || newKimAttemptId(),
@@ -5850,7 +5854,7 @@
         html += `
               <div class="response-line pt-2 flex flex-wrap items-center gap-2.5 font-sans">
                 <label for="kim-answer-${t.num}" class="font-serif font-bold text-sm sm:text-base">Ответ:</label>
-                <input id="kim-answer-${t.num}" aria-label="Ответ на задание ${t.num}" type="text" inputmode="${t.mode==='word'?'text':'numeric'}" autocomplete="off" maxlength="${t.mode==='match'?5:t.mode==='word'?85:10}" data-kim-num="${t.num}" value="${escapeHtml(userVal)}"
+                <input id="kim-answer-${t.num}" aria-label="Ответ на задание ${t.num}" type="text" inputmode="${t.mode==='word'?'text':'numeric'}" autocomplete="off" maxlength="${t.mode==='word'?85:32}" data-kim-num="${t.num}" value="${escapeHtml(userVal)}"
                   ${v.checked ? 'disabled' : ''}
                   class="kim-answer-input ${v.checked ? (isOk ? '!bg-emerald-50 !border-emerald-700 !text-emerald-900' : '!bg-red-50 !border-red-700 !text-red-900') : ''}" />
                 ${!v.checked && v.mode === 'practice' && !rawMode(t) ? `
@@ -5917,14 +5921,18 @@
           const tNum = Number(e.target.dataset.kimNum);
           const task = activeKimVariant.tasks.find(t=>t.num===tNum);
           if(rawMode(task)){
-            const val=e.target.value;
+            const val=task.mode==='match'?e.target.value.replace(/\s/g,''):e.target.value;
+            if(task.mode==='match'){
+              e.target.value=val;
+              if(val&&!/^[1-9]{1,5}$/.test(val))showToast('В ответе нужны пять цифр от 1 до 9 в порядке А–Д');
+            }
             activeKimVariant.userAnswers[tNum]=val;
             inp.closest('.exam-question').querySelectorAll('[data-letter]').forEach(b=>b.textContent=val[+b.dataset.letter]||'·');
             updateKimFilledCounter();saveKimDraft();return;
           }
           const digits = e.target.value.replace(/[^1-9]/g, '');
           const cleaned = [...new Set(digits)].filter(ch=>Number(ch)<=task.maxDigit).join('');
-          if (digits!==cleaned) showToast('Допустимы цифры от 1 до '+task.maxDigit+' без повторов');
+          if (e.target.value.replace(/\s/g,'')!==cleaned) showToast('Допустимы цифры от 1 до '+task.maxDigit+' без повторов');
           e.target.value = cleaned;
           activeKimVariant.userAnswers[tNum] = cleaned;
           // Sync tap-digit pills two-way!
@@ -7471,6 +7479,7 @@
         if (!coursePage) return;
         const url = new URL(location.href);
         url.searchParams.set('section', tab);
+        if(!lesson||lessonPage){url.searchParams.delete('view');url.searchParams.delete('card');}
         if (lesson) {
           url.searchParams.set('lesson', lesson[0]);
           url.searchParams.set('step', lessonPage);
@@ -7517,7 +7526,7 @@
           return;
         }
         if (tab === 'lab') {content.innerHTML=allLabs();return} if (tab === 'exam') { renderExam(); return; }
-        if (lesson) { savePlace(lesson[0],lessonPage); renderLesson(); return; }
+        if (lesson) { savePlace(lesson[0],lessonPage); renderLesson(); desk28.init(content,lesson[0],lessonPage); return; }
 
         const now = Date.now();
         const routes = masterLessons.map(([num, name]) => {
@@ -7532,16 +7541,7 @@
           return {num,name,completed,total:checks.length,step,due,mastered};
         });
         const next = routes.find(r=>r.due) || routes.find(r=>!r.mastered) || routes[0];
-        const routeButton = (r,label) => '<button type="button" class="study-button" data-course-lesson="'+r.num+'" data-resume="'+r.step+'">'+label+'</button>';
-        const total = routes.filter(r=>r.mastered).length;
-        content.innerHTML = '<article class="course-welcome"><div><small>Освоено номеров · '+total+' из 26</small><h3 tabindex="-1">'+
-          (next.due?'Пора повторить':total===26?'Все номера пройдены':'Русский язык · ЕГЭ-2027')+'</h3></div>'+
-          routeButton(next,(next.due?'Повторить':next.completed?'Продолжить':'Начать')+' №'+next.num+' →')+'</article>'+
-          continueCard()+[1,4,9,16,22].map(first=>'<section class="course-group"><h4>'+(blockLabels[first])+'</h4><div class="master-grid">'+
-          routes.filter(r=>blockStart(r.num)===first).map(r=>{
-            const state = r.due?'К повторению':r.mastered?'Освоено':r.completed===r.total?'Осталась проверка':'Практика · '+r.completed+' из '+r.total;
-            return routeButton(r,'<span class="lesson-no">'+r.num+'</span><span>'+esc(r.name)+'<small>'+state+'</small></span><span class="icon-arrow-right" aria-hidden="true"></span>');
-          }).join('')+'</div></section>').join('');
+        content.innerHTML=desk28.home(routes,next,routes.filter(r=>r.mastered).length);
       }
 
       function sectionComplete(num,index) {
@@ -7569,7 +7569,7 @@
             'aria-describedby="feedback-' + i + '" value="' + (passed ? esc(saved[i]) : '') + '"><button class="study-button" data-unit-check>Проверить</button></div>' +
             '<p class="drill-feedback" id="feedback-' + i + '" role="status">' + (passed ? 'Верно. ' + esc(why) : '') + '</p></form>';
         }).join('');
-        return unit27(unit,num,index,drills);
+        return desk28.unit(unit,num,index,drills);
       }
 
       dialog.addEventListener('input', event=>{
@@ -7613,18 +7613,13 @@
         const incompleteStep = missed>=0 ? missed+1 : !workshopSummary(num).complete ? workshopPage : 0;
         const pages = ['Теория и разбор', ...sections.map(unit => unit.title), 'Практикум · '+workshops[num].title, 'Разбор смешанного примера', 'Проверка по всему номеру'];
         const link = (index, label) => '<button type="button" class="study-button" data-lesson-page="'+index+'">'+esc(label)+'</button>';
-        const outline = pages.map((label,i) => {
-          const section = sections[i-1];
-          const complete = section ? sectionComplete(num,i-1) :
-            i === workshopPage ? workshopSummary(num).complete : i===practicePage && progress[num]?.level > 0;
-          return '<li>'+link(i,(complete?'✓ ':'')+label)+'</li>';
-        }).join('');
-        const header = '<header class="chapter-head"><button class="study-button" data-course-home>← Все уроки</button><small>Урок '+num+' из 26 · Задание №'+num+'</small><h3 tabindex="-1">'+esc(name)+'</h3><div class="chapter-meter"><i style="width:'+((lessonPage+1)/pages.length*100)+'%"></i></div><p>Шаг '+(lessonPage+1)+' из '+pages.length+'</p></header>';
-        const toc = lessonPage ? '<details class="lesson-outline"><summary>Содержание урока</summary><ol>'+outline+'</ol></details>' : '';
+        const completed=pages.map((_,i)=>i>0&&i<=sections.length?sectionComplete(num,i-1):i===workshopPage?workshopSummary(num).complete:i===practicePage&&progress[num]?.level>0);
+        content.innerHTML=desk28.shell(num,lessonPage,pages,completed);
+        const sheet=content.querySelector('.sheet28');
         if (lessonPage < practicePage) {
           let material;
           if (!lessonPage) {
-            material = read27(num,steps,outline);
+            material = desk28.tabs(num);
           } else if (lessonPage === workshopPage) {
             material = workshopView(num)+lexicon27(num)+labLinks(num)+'<p><a class="study-button" href="?train='+num+'" target="_blank" rel="noopener">Решить задание №'+num+' в Штурме ↗</a></p>';
           } else if (lessonPage === examplePage) {
@@ -7633,10 +7628,10 @@
           } else {
             material = unitCard(sections[lessonPage-1],num,lessonPage-1);
           }
-          content.innerHTML = header+toc+material+'<nav class="chapter-actions" aria-label="Шаги урока">'+(lessonPage?link(lessonPage-1,'← Назад'):'')+link(lessonPage+1,'Дальше →')+'</nav>';
+          sheet.innerHTML = material+(lessonPage?'':'<details class="reveal28"><summary>Материалы ФИПИ '+desk28.icon("down")+'</summary>'+sources27(num)+'</details>')+'<nav class="chapter-actions" aria-label="Шаги урока">'+(lessonPage?link(lessonPage-1,'← Назад'):'')+link(lessonPage+1,lessonPage?'Дальше →':'К упражнениям →')+'</nav>';
           return;
         }
-        content.innerHTML = header+toc+link(examplePage,'← Вернуться к разбору')+
+        sheet.innerHTML = link(examplePage,'← Вернуться к разбору')+
           '<article class="master-card"><p class="master-meta">' + (promptIndex ? 'Перенос на новый пример' : 'Проверка правила') + '</p><h4>' + esc(question[0]) +
           '</h4><div class="master-options">' + question[1].map((value, i) => '<button type="button" class="study-button" data-course-choice="' + i +
             '" aria-pressed="' + (choice === i) + '"' + (attempted ? ' disabled' : '') + '>' + esc(value) + '</button>').join('') + '</div>' +
@@ -8101,6 +8096,7 @@
 <script src="./expert/atlas.js"></script>
 <script src="./expert/scoring26.js"></script>
 <script src="./expert/corpus.js"></script>
+<script src="./expert/proof28.js"></script>
 <script src="./workbook/words27.js"></script>
 <script src="./expert/focus.js"></script>
 <script src="./expert/assessment27.js"></script>
@@ -8110,7 +8106,9 @@
 <script src="./workbook/lessons27.js"></script>
 <script src="./workbook/chapters27.js"></script>
 <script src="./workbook/reader27.js"></script>
-<script src="./workbook/library.js"></script>
+<script src="./workbook/practice28.js"></script>
+<script src="./workbook/library28.js"></script>
+<script src="./workbook/desk28.js"></script>
 <script src="./workbook/study.js?v=atlas"></script>
 <script src="./workbook/atelier.js"></script>
 <script src="./workbook/edition27.js"></script></body>

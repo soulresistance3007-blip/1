@@ -76,7 +76,7 @@ function openLibrary(host){
     const line=fold27([title,...row].join(' '));
     if(!terms.every(word=>/^\d+$/.test(word)?n===+word:line.includes(word)))return '';
     count++;
-    return '<div class="lib-row"><button data-star="'+key+'" aria-pressed="'+marked+'" aria-label="Сохранить правило · '+h27(row[0])+'">'+(marked?'★':'☆')+'</button>'+table27([row])+'</div>';
+    return '<div class="lib-row"><button data-star="'+key+'" aria-pressed="'+marked+'" aria-label="Сохранить правило · '+h27(row[0])+'">'+(marked?'★':'☆')+'</button>'+'<details class="reveal28" '+(terms.some(w=>!/^[0-9]+$/.test(w))?'open':'')+'><summary>'+h27(row[0])+desk28.icon('down')+'</summary><p>'+fmt27(row[1])+'</p><blockquote class="sample28">'+fmt27(row[2])+'</blockquote></details></div>';
    }).filter(Boolean);
    if(!matches.length)return '';
    return '<details data-book="'+id+'" '+(terms.length||st.group===7||st.expanded.has(id)?'open':'')+'><summary><small>'+(n?'№ '+n:'Основа '+(+id.slice(1)+1))+'</small><strong>'+h27(title)+'</strong></summary>'+matches.join('')+

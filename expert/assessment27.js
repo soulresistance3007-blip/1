@@ -8,10 +8,12 @@ function testAnswer(t,raw){
   const numbers=String(raw).replace(/\s/g,'');
   return /^\d+$/.test(numbers)&&t.keys.includes(numbers);
  }
+ if(t.mode==='match')return t.keys.includes(String(raw).replace(/\s/g,''));
  const value=normalizeEntry(raw);
  return t.keys.some(k=>normalizeEntry(k)===value);
 }
 function examPoints(t,raw){
+ if(t.mode==='match')raw=String(raw).replace(/\s/g,'');
  if(acceptsAnswer(t,raw))return t.mode==='match'?2:1;
  if(t.mode!=='match'||!/^[1-9]{5}$/.test(raw))return 0;
  return [...raw].filter((d,i)=>d===t.keys[0][i]).length>=3?1:0;
@@ -88,18 +90,20 @@ function explain26(t){
    return '<p><b>'+(j+1)+') '+(t.answer.includes(j+1)?'Подходит':'Другое значение')+'</b><br>'+context+'</p>';
   }).join('');
  }
+ if(t.num>=9&&t.num<=12&&typeof restoreRows28==='function')detail=restoreRows28(t)||detail;
  if(t.notes?.some(Boolean))detail+='<details><summary>Пояснения к остальным пунктам</summary>'+t.notes.map(x=>x?'<p>'+esc(x)+'</p>':'').join('')+'</details>';
  if(t.focus||t.adapted)return '<section class="review26"><h4>Проверка · № '+t.num+'</h4>'+detail+'<p>'+why+'</p><div class="no-print">Адаптация «Орфо-жесть» · <a target="_blank" rel="noopener" href="'+esc(source)+'">Исходный текст · '+esc(author)+'</a></div></section>';
  return '<section class="review26"><h4>Проверка · № '+t.num+'</h4>'+detail+'<p>'+why+'</p><div class="no-print"><a target="_blank" rel="noopener" href="'+esc(source)+'">'+esc(author)+'</a> · <a target="_blank" rel="noopener" href="'+esc(key)+'">Ключ автора ↗</a></div></section>';
 }
 function entry26(t){
  const hint=t.mode==='word'?'Слово или сочетание':t.mode==='match'?'Пять цифр в порядке А–Д':'Номер или номера предложений';
- return '<div class="answer-pad entry26"><label for="written26">'+hint+'</label><input id="written26" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="'+(t.mode==='match'?5:85)+'" inputmode="'+(t.mode==='word'?'text':'numeric')+'" value="'+escapeHtml(rawTraining())+'"><div><button id="btn-clear-digits" type="button">Сбросить</button><button id="btn-check-task" type="button">Проверить ответ</button></div></div>';
+ return '<div class="answer-pad entry26"><label for="written26">'+hint+'</label><input id="written26" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="'+(t.mode==='match'?32:85)+'" inputmode="'+(t.mode==='word'?'text':'numeric')+'" value="'+escapeHtml(rawTraining())+'"><div><button id="btn-clear-digits" type="button">Сбросить</button><button id="btn-check-task" type="button">Проверить ответ</button></div></div>';
 }
 function bind26(container){
  const input=container.querySelector('#written26');
  if(input){
   input.oninput=()=>{
+   if(currentTask.mode==='match')input.value=input.value.replace(/\s/g,'');
    selectedDigits=[...input.value];rememberTraining();
    container.querySelectorAll('[data-letter]').forEach(e=>e.textContent=selectedDigits[+e.dataset.letter]||'·');
   };
