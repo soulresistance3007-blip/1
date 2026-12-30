@@ -36,6 +36,23 @@ function passage26(t,exam){
  if(exam)return '<section class="reader26" id="reading-'+first+'"><h3>'+title+'</h3>'+html+'</section>';
  return '<details class="reader26" open><summary>'+title+'</summary>'+html+'</details>';
 }
+function markExample22(t,i){
+ const text=t.left[i], offsets=t.marks29?.[i];
+ if(!offsets?.length)return escapeHtml(text);
+ const marked=new Set(offsets);
+ // Sound repetitions are underlined. In continuous phrases emphasis spans spaces.
+ const sound=offsets.every(k=>!marked.has(k+1));
+ let out='',from=0;
+ for(let k=0;k<text.length;k++){
+  if(!marked.has(k))continue;
+  const start=k;
+  while(marked.has(k+1)||(!sound&&text[k+1]===' '&&marked.has(k+2)))k++;
+  const fragment=escapeHtml(text.slice(start,k+1));
+  out+=escapeHtml(text.slice(from,start))+'<strong class="signal29">'+(sound?'<u>'+fragment+'</u>':'<em>'+fragment+'</em>')+'</strong>';
+  from=k+1;
+ }
+ return out+escapeHtml(text.slice(from));
+}
 function question26(t,exam=false){
  const checked=!exam&&taskChecked;
  const pick=t.mode==='pick',match=t.mode==='match';
@@ -43,12 +60,12 @@ function question26(t,exam=false){
  const escape=escapeHtml;
  let html='<div class="source-question">';
  if(match){
-  const col=(title,items,abc)=>'<div><h4>'+title+'</h4>'+items.map((v,i)=>'<div class="source-line"><b>'+(abc?letters[i]:i+1)+')</b><span>'+escape(v)+'</span></div>').join('')+'</div>';
+  const col=(title,items,abc)=>'<div><h4>'+title+'</h4>'+items.map((v,i)=>'<div class="source-line"><b>'+(abc?letters[i]:i+1)+')</b><span>'+(abc&&t.num===22?markExample22(t,i):escape(v))+'</span></div>').join('')+'</div>';
   html+='<div class="pair26">'+col(t.num===8?'Ошибки':'Примеры',t.left,true)+col(t.num===8?'Предложения':'Средства',t.right,false)+'</div>';
  }else if(pick){
   html+=t.options.map((v,i)=>{
    const d=i+1,chosen=!exam&&selectedDigits.includes(d);
-   const line='<b>'+d+')</b><span>'+markWords(v)+'</span>';
+   const line='<b>'+d+(exam?')':'')+'</b><span>'+markWords(v)+'</span>';
    if(exam)return '<div class="source-line">'+line+'</div>';
    return '<button type="button" class="pick26 source-line '+(checked?t.answer.includes(d)?'correct26':chosen?'wrong26':'':'')+'" data-row-num="'+d+'" aria-pressed="'+chosen+'" '+(checked?'disabled':'')+'>'+line+'</button>';
   }).join('');
@@ -65,7 +82,7 @@ function explain26(t){
  const [author,source,key]=paperSources[t.src];
  let detail='';
  const evidence=t.read===28?readingText(t):'';
- if(t.mode==='match')detail=[...t.keys[0]].map((n,i)=>'<p><b>'+'АБВГД'[i]+' → '+n+'</b> · '+esc(t.num===8?t.left[i]:t.right[n-1])+'<br>'+esc(t.num===8?t.right[n-1]:t.left[i])+'</p>').join('');
+ if(t.mode==='match')detail=[...t.keys[0]].map((n,i)=>'<p><b>'+'АБВГД'[i]+' → '+n+'</b> · '+esc(t.num===8?t.left[i]:t.right[n-1])+'<br>'+(t.num===8?esc(t.right[n-1]):markExample22(t,i))+'</p>').join('');
  if(t.num===26||t.num===25){
    const range=t.prompt.match(/(\d+)\s*[–—−,-]\s*(\d+)/);
    let nums=[];

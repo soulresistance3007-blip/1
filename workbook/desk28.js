@@ -39,24 +39,37 @@ const desk28=(()=>{
   <path fill="#80ecdd" d="m54 26 4 11 11 4-11 4-4 11-4-11-11-4 11-4zm240 108 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
   <circle cx="120" cy="15" r="4" fill="#ffd77e"/><circle cx="35" cy="140" r="4" fill="white"/></svg>`;
  }
+ // One local entry per mini-test. The course queue is separate from timed practice.
+ let pending;
+ function review(n,i){pending={n,i}}
+ function queue(){
+  return Object.keys(memory('retry')).map(k=>k.split('-').map(Number))
+   .filter(([n,i])=>learning28[n]&&Number.isInteger(i)&&i>=0&&i<=learning28[n].length);
+ }
+ function retryLink([n,i],label){
+  return btn('data-course-lesson="'+n+'" data-review28="'+i+'"',icon('new')+'<span>'+label+'<small>№ '+n+' · '+e(learning28[n][i-1]?.tag||title(n))+'</small></span>'+icon('next'),'repeat29');
+ }
  function home(routes,next,total){
   let recent;
   try{recent=JSON.parse(localStorage.getItem('reader-place'))}catch{}
   const last=routes.find(x=>x.num===recent?.n);
   const chosen=last||next;
+  const again=queue();
   const action=last?'Продолжить':next.due?'Повторить':'Начать';
   const completed=routes.reduce((s,r)=>s+r.completed,0),all=routes.reduce((s,r)=>s+r.total,0);
   return `<div class="route28">
-   <article class="hero28">${heroArt()}<div><small>Русский язык &nbsp; / &nbsp; ЕГЭ 2027</small>
-    <h3 tabindex="-1">${last?'Продолжим с места остановки':'От правила к решению'}</h3>
-    <p>№ ${chosen.num} &nbsp;·&nbsp; ${e(title(chosen.num))}</p>
+   <article class="hero28">${heroArt()}<div>
+    <h3 tabindex="-1">${e(title(chosen.num))}</h3>
+    <p>Урок ${chosen.num} из 26 &nbsp;·&nbsp; ${e(blockLabels[blockStart(chosen.num)])}</p>
     ${jump(chosen.num,action+icon('next'),last?recent.step:chosen.step,'resume27 start28')}
    </div></article>
    <div class="status28"><span><b>${total} из 26</b> уроков освоено</span><progress value="${completed+total}" max="${all+26}" aria-label="Прогресс курса"></progress><span>${completed} из ${all} практических этапов</span></div>
+   ${again.length?retryLink(again[0],'Повторить ошибки · '+again.length):''}
    <div class="browse28"><h3>Все уроки</h3><label><span>Раздел</span><select aria-label="Раздел курса" data-filter28>${['Все разделы',...groups.map(k=>blockLabels[k]),'На повторение'].map((l,i)=>opt(l,i,0)).join('')}</select></label></div>
-   ${groups.map((g,i)=>`<section class="course-group" data-set28="${i+1}"><h4><span>${number(i+1)}</span>${e(blockLabels[g])}</h4><div class="list28">${routes.filter(x=>blockStart(x.num)===g).map(r=>{
+   ${groups.map((g,i)=>`<section class="course-group" data-set28="${i+1}"><h4>${e(blockLabels[g])}</h4><div class="list28">${routes.filter(x=>blockStart(x.num)===g).map(r=>{
     const label=r.due?'Пора повторить':r.mastered?'Освоено':r.completed===r.total?'К зачёту':r.completed?'Решено '+r.completed+' из '+r.total:chapters27[r.num].rows.length+' '+plural(chapters27[r.num].rows.length)+' · '+courseUnits[r.num].length+' '+plural(courseUnits[r.num].length,['тема','темы','тем']);
-    return jump(r.num,`<span class="tile28">${r.mastered?icon('yes'):number(r.num)}</span><span>${e(title(r.num))}<small>${label}</small></span>${icon('next')}`,r.step,'row28'+(r.due?' due28':'')+(r.mastered?' ok28':''))
+    const solved=Object.values(memory('right'+r.num)).filter(Boolean).length;
+    return jump(r.num,`<span class="tile28">${r.mastered?icon('yes'):number(r.num)}</span><span>${e(title(r.num))}<small>${label}</small></span><span class="meter29">${solved?'Проверка · '+solved+' из '+(learning28[r.num].length+1):''}</span>${icon('next')}`,r.step,'row28'+(r.due?' due28':'')+(r.mastered?' ok28':''))
     }).join('')}</div></section>`).join('')}<p class="empty28" hidden>Уроков к повторению пока нет.</p></div>`;
  }
  function plural(n,forms=['правило','правила','правил']){return forms[(n%100>10&&n%100<15)?2:n%10===1?0:[2,3,4].includes(n%10)?1:2]}
@@ -70,6 +83,8 @@ const desk28=(()=>{
     <nav aria-label="Выбрать шаг">${rows}</nav></details><progress aria-label="Позиция в уроке" max="${count}" value="${step+1}"></progress></aside>
     <div class="sheet28" data-lesson28="${n}" data-step28="${step}"></div></div>`;
  }
+ const desktop=matchMedia('(min-width: 900px)');
+ desktop.addEventListener('change',()=>{const plan=document.querySelector('.index28');if(plan)plan.open=desktop.matches});
  function formatExample(s){
   return f(s).replace(/(⟨…⟩|\.\.|…|\(\d{1,2}\))/g,'<mark>$1</mark>');
  }
@@ -83,7 +98,7 @@ const desk28=(()=>{
  }
  function preview(n){
   const c=chapters27[n],steps=locate(n)[2];
-  return `<small class="tag28">${icon('pen')} Попробуй решить</small><h4>${e(c.title)}</h4>
+  return `<h4>${e(c.title)}</h4>
    <blockquote class="sample28">${formatExample(c.problem)}</blockquote>
    <details class="reveal28"><summary>Разобрать пример ${icon('down')}</summary><p>${f(c.analysis)}</p></details>
    <details class="reveal28"><summary>Алгоритм решения ${icon('down')}</summary><ol class="how28">${steps.map((text,i)=>'<li><b>'+number(i+1)+'</b><span>'+f(text)+'</span></li>').join('')}</ol></details>
@@ -92,18 +107,29 @@ const desk28=(()=>{
  }
  function pager(i,total,action,opts,attr){
   return `<nav class="pages28" aria-label="Листать карточки">${btn('aria-label="Предыдущая карточка" '+action+'="'+(i-1)+'" '+(i===0?'disabled':''),icon('back'))}
-  <label>${opts?'<select aria-label="Выбери правило" '+attr+'>'+opts+'</select>':'<span>Карточка '+(i+1)+' из '+total+'</span>'}</label>
+  <label>${opts?'<span class="counter29" aria-hidden="true">'+(attr==='data-pick28'?'Правило ':'Вопрос ')+(i+1)+' из '+total+icon('down')+'</span><select aria-label="'+(attr==='data-pick28'?'Выбери правило':'Выбери вопрос')+'" '+attr+'>'+opts+'</select>':'<span>Карточка '+(i+1)+' из '+total+'</span>'}</label>
   ${btn('aria-label="Следующая карточка" '+action+'="'+(i+1)+'" '+(i===total-1?'disabled':''),icon('next'))}</nav>`;
+ }
+ // Link reference rows to their own practice segment. Contrast cards have a specific test.
+ const stepByRule={
+  2:[1,1,3,2,4,4],11:[2,2,2,1,1,3,2,2,2,2],12:[1,1,2,3,1,1],13:[1,1,2,2,2,3],14:[1,1,2,3,3,3],15:[1,2,3,3,2],
+  16:[1,1,1,2],17:[1,1,2,2,3],18:[1,1,1,2],19:[1,2,2,1],20:[3,1,2,3],
+  21:[1,1,2,3,3],22:[1,2,7,5,8],23:[1,2,3,4],24:[1,2,3,4],25:[1,1,3,4],26:[1,2,3,4,5]
+ };
+ function exerciseStep(n,i){
+  return stepByRule[n]?.[i]??(rowMap27[n]?.findIndex(list=>list.includes(i))+1);
  }
  function concepts(n,i){
   const rows=chapters27[n].rows,[tag,body,example]=rows[i],item=learning28[n].find(q=>q.id===i);
   const opts=rows.map(([label],j)=>opt(number(j+1)+' · '+label,j,i)).join('');
+  const step=exerciseStep(n,i);
+  const direct=item?btn('data-test28="'+(learning28[n].indexOf(item)+1)+'"','Проверить себя','primary28'):
+   btn('data-lesson-page="'+step+'"','К упражнениям','primary28');
   const marked=libState.saved.has('q'+n+'-'+i);
   return `${pager(i,rows.length,'data-rule28',opts,'data-pick28')}
-   <div class="label28"><small>Правило ${i+1} из ${rows.length}</small>${btn('data-fav28="'+i+'" aria-pressed="'+marked+'"',icon('mark')+(marked?'Сохранено':'Сохранить'),'plain28')}</div>
-   <h4>${e(tag)}</h4><p>${f(body)}</p>${item?examples(item):'<blockquote class="sample28">'+formatExample(example)+'</blockquote>'}
-   <div class="next28">${item?btn('data-test28="'+(learning28[n].indexOf(item)+1)+'"','Задание по правилу','plain28'):''}
-   ${i<rows.length-1?btn('data-rule28="'+(i+1)+'"','Далее '+icon('next'),'primary28'):btn('data-mode28="2"','К проверке '+icon('next'),'primary28')}</div>`;
+   <div class="ruleHead29"><h4>${e(tag)}</h4>${btn('data-fav28="'+i+'" aria-pressed="'+marked+'" aria-label="Сохранить правило" title="Сохранить правило"',icon('mark'),'plain28')}</div><p>${f(body)}</p>${item?examples(item):'<blockquote class="sample28">'+formatExample(example)+'</blockquote>'}
+   <div class="next28">${direct}
+   ${i<rows.length-1?btn('data-rule28="'+(i+1)+'"','Далее '+icon('next'),'plain28'):btn('data-lesson-page="1"','К практике '+icon('next'),'plain28')}</div>`;
  }
  function tests(n,i){
   const list=learning28[n],item=list[i-1],c=chapters27[n];
@@ -111,7 +137,7 @@ const desk28=(()=>{
   const score=Array.from({length:list.length+1},(_,j)=>done[j]).filter(Boolean).length;
   const opts=[opt('01 · Общая проверка',0,i),...list.map((x,j)=>opt(number(j+2)+' · '+x.tag,j+1,i))].join('');
   const choices=item?shuffle([item.key,item.other]):c.choices;
-  return `${pager(i,list.length+1,'data-test28',opts,'data-pick-test28')}<div class="label28"><small>Проверка ${i+1} из ${list.length+1}</small><small data-tally28>Решено · ${score}</small></div>
+  return `${pager(i,list.length+1,'data-test28',opts,'data-pick-test28')}<div class="label28"><small>${e(item?.tag||'Общая проверка')}</small><small data-tally28>Решено · ${score}</small></div>
    <section class="check27" data-trial28="${i}"><h4>${formatExample(item?item.question:c.question)}</h4>
    ${choices.map((text,j)=>btn('data-try28="'+j+'"',e(text))).join('')}
    <div role="status"></div></section>
@@ -136,6 +162,10 @@ const desk28=(()=>{
    for(const [k,val] of [['view',mode],['card',id]])val?url.searchParams.set(k,val):url.searchParams.delete(k);
    history.replaceState(null,'',url);
   }
+  if(scroll){
+   const heading=box.querySelector('.card28 h4');
+   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+  }
   if(scroll&&box.getBoundingClientRect().top<0)box.scrollIntoView({block:'start'});
  }
  function init(host,n,step){
@@ -144,7 +174,8 @@ const desk28=(()=>{
   if(box){
    const p=new URLSearchParams(location.search),saved=memory('spot'+n);
    const mode=+(p.get('view')??saved.mode??0);
-   change(box,mode,+(p.get('card')??(p.has('view')?0:saved[mode]??0)),false);
+   if(pending?.n===n){change(box,2,pending.i,false);pending=null}
+   else change(box,mode,+(p.get('card')??(p.has('view')?0:saved[mode]??0)),false);
   }
   const workshop=host.querySelector('.workshop');
   if(workshop){
@@ -208,7 +239,7 @@ const desk28=(()=>{
    const id='q'+n+'-'+d.fav28,yes=!libState.saved.has(id);
    libState.saved[yes?'add':'delete'](id);
    try{localStorage.setItem('reader-stars',JSON.stringify([...libState.saved]))}catch{}
-   b.innerHTML=icon('mark')+(yes?'Сохранено':'Сохранить');b.setAttribute('aria-pressed',yes);return;
+   b.title=yes?'Убрать из сохранённых':'Сохранить правило';b.setAttribute('aria-pressed',yes);return;
   }
   if(d.try28!=null){
    const trial=b.closest('[data-trial28]'),j=+trial.dataset.trial28,item=learning28[n][j-1],c=chapters27[n],key=item?.key??c.choices[c.answer];
@@ -220,8 +251,17 @@ const desk28=(()=>{
    const done=memory('right'+n);
    if(success)done[j]=true;else delete done[j];
    remember('right'+n,done);
+   const again=memory('retry'),id=n+'-'+j;
+   if(success)delete again[id];else again[id]=true;
+   remember('retry',again);
    box.querySelector('[data-tally28]').textContent='Решено · '+Object.keys(done).length;
    trial.querySelector('[role=status]').innerHTML='<strong>'+(success?'Верно.':'Ответ · '+e(key))+'</strong> '+f(item?.why??c.feedback)+(success?'':btn('data-test28="'+j+'"',icon('new')+'Ещё раз','plain28'));
+   const rest=queue();
+   if(success&&rest.length)trial.insertAdjacentHTML('afterend',retryLink(rest[0],'Следующая ошибка · '+rest.length));
+   if(success&&item&&item.id+1<chapters27[n].rows.length){
+    const nav=box.querySelector('.next28');
+    nav.firstElementChild.outerHTML=btn('data-rule28="'+(item.id+1)+'"','Следующее правило','plain28');
+   }
   }
  });
  function unit(u,n,i,drills){
@@ -231,5 +271,5 @@ const desk28=(()=>{
   return '<article class="unit-sheet reader27"><div class="unit-rule"><small>Тема '+(i+1)+' из '+courseUnits[n].length+'</small><h4>'+e(u.title)+'</h4><p>'+f(u.rule)+'</p></div>'+demo+extras(n,i+1)+
   '<section class="unit-practice"><h5>Теперь самостоятельно</h5>'+drills+'</section>'+btn('data-lesson-page="0"',icon('book')+' Материалы урока','plain28')+'</article>';
  }
- return {shell,home,init,tabs,extras,icon,btn,unit};
+ return {exerciseStep,review,shell,home,init,tabs,extras,icon,btn,unit};
 })();

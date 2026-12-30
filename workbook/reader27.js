@@ -12,7 +12,7 @@ const pair27=words27.pairs;
 const h27=x=>escapeHtml(String(x));
 const fmt27=s=>h27(s).replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ]́)/gu,'<b class="accent27">$1</b>');
 function sources27(n){
- return '<footer class="sources27"><a href="'+demo27+'" target="_blank" rel="noopener">ФИПИ · Документы ЕГЭ-2027, ZIP ↗</a><a href="'+nav27+topics27[guide27[n]]+'.pdf" target="_blank" rel="noopener">Навигатор ФИПИ · 2026, PDF ↗</a></footer>';
+ return '<footer class="sources27"><a href="'+demo27+'" target="_blank" rel="noopener">ФИПИ · Документы ЕГЭ-2027, ZIP</a><a href="'+nav27+topics27[guide27[n]]+'.pdf" target="_blank" rel="noopener">Навигатор ФИПИ · 2026, PDF</a>'+([4,5,7,9,10].includes(n)?'<a href="https://ruslang.ru/normativnyje_slovari" target="_blank" rel="noopener">Нормативные словари русского языка</a>':'')+'</footer>';
 }
 function table27(rows){
  return '<dl class="table27">'+rows.map(([tag,body,example])=>'<div><dt>'+h27(tag)+'</dt><dd><p>'+fmt27(body)+'</p><div class="eg27">'+fmt27(example)+'</div></dd></div>').join('')+'</dl>';
@@ -54,7 +54,7 @@ function unit27(u,n,i,drills){
 }
 function rule27(n){
  const c=chapters27[n];
- return '<div class="reader27 rules27"><a class="go27" target="_blank" rel="noopener" href="?course=route&lesson='+n+'">Полный урок №'+n+' ↗</a>'+lexicon27(n)+table27(c.rows)+sources27(n)+'</div>';
+ return '<div class="reader27 rules27"><a class="go27" target="_blank" rel="noopener" href="?course=route&lesson='+n+'">Открыть урок №'+n+'</a>'+lexicon27(n)+table27(c.rows)+sources27(n)+'</div>';
 }
 function readStore27(key){
  try{return JSON.parse(localStorage.getItem('orfo27-'+key)||'{}')||{}}catch{return {}}
