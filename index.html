@@ -3170,8 +3170,8 @@
     }
 
     function practiceTaskContent(task) {
+      if(typeof originalKeys28!=='undefined' && originalKeys28.has(task.id))return originalKeys28.get(task.id);
       if(task.mode) {
-        if(typeof originalKeys28!=='undefined' && originalKeys28.has(task.id))return originalKeys28.get(task.id);
         if(task.read!=null)return practiceTextKey(paperTexts[task.src][task.read]);
         if(task.mode==='match')return (task.num===8?task.right:task.left).map(practiceTextKey).sort().join('|');
         return task.options?task.options.map(practiceTextKey).sort().join('|'):practiceTextKey(task.body);
@@ -5710,7 +5710,7 @@
     }
 
     function openedFixed(num){
-      try{return localStorage.getItem('orfo-fixed-full-'+num)==='1'}catch{return false}
+      try{return !!state.kimResults['full-'+num]||localStorage.getItem('orfo-fixed-full-'+num)==='1'}catch{return false}
     }
     function kimMessage(message) {
       const el=document.getElementById('kim-deck-message');
@@ -5722,7 +5722,11 @@
     async function openKimVariant(vNum) {
       if(openingKim)return;
       kimMessage('');
-      if (loadKimDraft() && !window.confirm('Начать новый вариант? Текущий черновик будет заменён.')) return;
+      const repeat=Number.isInteger(vNum)&&openedFixed(vNum);
+      const warnings=[];
+      if(repeat)warnings.push('Ты уже открывал вариант №'+vNum+'. Состав нумерованного варианта закреплён. Для новых заданий выбери «Случайный КИМ».');
+      if(loadKimDraft())warnings.push('Текущий черновик будет заменён.');
+      if(warnings.length&&!window.confirm([...warnings,repeat?'Повторить вариант №'+vNum+'?':'Начать новый вариант?'].join('\n\n')))return;
       const mode = document.querySelector('input[name="kim-mode"]:checked').value;
       openingKim = true;
       try {
@@ -8101,7 +8105,8 @@
 <script src="./expert/focus.js"></script>
 <script src="./expert/review29.js"></script>
 <script src="./expert/assessment27.js"></script>
-<script src="./expert/selection27.js"></script>
+<script src="./expert/selection31.js"></script>
+<script src="./expert/unique31.js"></script>
 <script src="./workbook/units.js"></script>
 <script src="./workbook/seminars.js"></script>
 <script src="./workbook/lessons27.js"></script>
@@ -8111,7 +8116,7 @@
 <script src="./workbook/library30.js"></script>
 <script src="./workbook/desk28.js"></script>
 <script src="./workbook/brief30.js"></script>
-<script src="./workbook/quick30.js"></script>
+<script src="./workbook/quick31.js"></script>
 <script src="./workbook/study.js?v=atlas"></script>
 <script src="./workbook/atelier.js"></script>
 <script src="./workbook/edition30.js"></script></body>
