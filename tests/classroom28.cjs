@@ -49,7 +49,7 @@ for(let n=9;n<=12;n++)for(const t of paperBank[n]){
 assert.equal(paperBank[11].find(t=>t.src===107).keys[0],'125');
 assert.match(paperBank[11].find(t=>t.src===13).options[1],/шёлк\.\.вый/);
 assert.equal(items,Object.keys(restored28).length);
-for(const f of ['workbook/desk28.css','workbook/practice28.js','workbook/desk28.js','workbook/library28.js','expert/proof28.js']){
+for(const f of ['workbook/desk28.css','workbook/practice28.js','workbook/desk28.js','workbook/library30.js','expert/proof28.js']){
  assert.ok(read('sw.js').includes(f)&&read('index.html').includes(f)&&fs.existsSync(f));
 }
 console.log({rules,exercises,items,rows,letters});

@@ -559,6 +559,7 @@
 <link rel="stylesheet" href="./workbook/library.css">
 <link rel="stylesheet" href="./workbook/desk28.css">
 <link rel="stylesheet" href="./workbook/reading.css">
+<link rel="stylesheet" href="./workbook/quick30.css">
 </head>
 <body data-view="train" class="antialiased selection:bg-red-500/30 selection:text-white">
 
@@ -570,7 +571,7 @@
     <nav id="top-tabs" aria-label="Разделы тренажёра"><button data-tab="train" class="side-nav-btn" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg><span>Штурм</span></button><button data-tab="kim" class="side-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-files"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /> <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" /> <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" /> </svg><span>КИМ</span></button><button data-tab="blitz" class="side-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-zap"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /> </svg><span>Блиц</span></button><button data-tab="theory" class="side-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-book-open"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg><span>Правила</span></button><button data-tab="profile" class="side-nav-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-chart-no-axes-column"><path d="M5 21v-6" /> <path d="M12 21V3" /> <path d="M19 21V9" /> </svg><span>Прогресс</span></button></nav>
     <div class="utilities"><span class="streak-meter" title="Верных ответов подряд"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-flame"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /> </svg><strong id="header-streak">0</strong></span>
      <button type="button" hidden data-room="theme" class="palette-trigger" aria-label="Выбрать тему" title="Выбрать тему"><svg viewBox="0 0 24 24" aria-hidden="true" class="ui-icon glyph-palette"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></button>
-     <button type="button" id="btn-sound-toggle" aria-label="Звуковые эффекты"><span id="sound-icon"></span></button>
+     <button type="button" id="btn-sound-toggle" data-room="sounds" aria-haspopup="dialog" aria-label="Звуковые эффекты"><span id="sound-icon"></span></button>
      <button type="button" class="site-mark" data-room="avatar" aria-label="Изменить аватар"><span class="brand-new"></span></button>
      <span hidden id="header-rank-line"></span></div>
    </div>
@@ -756,11 +757,28 @@
     </section>
 
     <!-- ==================== TAB 3: THEORY (УЧЕБНИК + ИСКЛЮЧЕНИЯ + ЭТИМОЛОГИЯ + РАЗВЛЕКУШЕЧКИ) ==================== -->
-    <section id="view-theory" class="hidden space-y-4">
-      <div class="study-page-heading"><h1>Справочник</h1>
-          <div class="master-actions">
-          <a class="study-hero-link course-launch icon-graduation-cap" href="./index.html?course=route" target="_blank" rel="noopener">Курс 1–26</a><a class="study-hero-link" href="./index.html?course=route&amp;section=rules" target="_blank" rel="noopener">Общие правила</a><button type="button" class="study-hero-link" data-open-master="words">История слов</button></div>
+    <section id="view-theory" class="hidden">
+      <header class="ref-head">
+       <h1>Правила</h1>
+       <a class="course30" href="./index.html?course=route" target="_blank" rel="noopener"><svg class="ic28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Курс</a>
+      </header>
+      <div class="tools30">
+       <label><svg class="ic28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find30" type="search" autocomplete="off" placeholder="Найти правило" aria-label="Поиск по всем правилам и примерам"></label>
+       <button id="saved30" aria-label="Сохранённые правила" aria-pressed="false" title="Сохранённые правила"><svg class="ic28" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></svg></button>
+       <button id="tools30" aria-expanded="false" aria-controls="sections30">Ещё <svg class="ic28" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
+      <nav id="sections30" aria-label="Разделы справочника" hidden>
+       <button data-theory-sub="rules" class="theory-sub-btn">Правила по номерам</button>
+       <button data-basic30>Основы языка</button>
+       <button data-word30>Разбор слова</button>
+       <button data-theory-sub="etymology" class="theory-sub-btn">Этимология</button>
+       <button data-theory-sub="fun" class="theory-sub-btn">Запоминалки</button>
+       <button data-open-master="words">История слов</button>
+       <a href="./index.html?course=route&amp;section=rules" target="_blank" rel="noopener">Общие правила</a>
+       <output id="offline30" hidden></output>
+      </nav>
+      <div id="back30" hidden><button type="button" data-close30>Все правила</button></div>
+      <section id="matches30" hidden></section>
       <details class="word-search"><summary><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Поиск и разбор слова<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="bg-panel border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -827,19 +845,6 @@
       </div>
 
       </details>
-      <!-- Theory Sub-Mode Switcher: Rules / Etymology / Fun Mnemonics -->
-      <div class="theory-sub-tabs">
-        <button data-theory-sub="rules" type="button" class="theory-sub-btn tap-btn py-2.5 px-2 rounded-xl border text-xs font-extrabold bg-red-600/20 border-red-500 text-white">
-          Правила
-        </button>
-        <button data-theory-sub="etymology" type="button" class="theory-sub-btn tap-btn py-2.5 px-2 rounded-xl border text-xs font-extrabold bg-panel border-slate-800 text-slate-300">
-          Этимология
-        </button>
-        <button data-theory-sub="fun" type="button" class="theory-sub-btn tap-btn py-2.5 px-2 rounded-xl border text-xs font-extrabold bg-panel border-slate-800 text-slate-300">
-          Запоминалки
-        </button>
-      </div>
-
       <!-- Panel A: Full Rules & Exceptions per Task -->
       <div id="theory-rules-panel" class="space-y-3">
         <div class="h-scroll-strip no-scrollbar flex items-center gap-1.5 pb-1 md:flex-wrap">
@@ -4052,7 +4057,7 @@
         icon.className = state.soundEnabled ? 'icon-volume-2' : 'icon-volume-x';
         const button = icon.closest('button');
         button.setAttribute('aria-label', 'Звуковые эффекты');
-        button.setAttribute('aria-pressed', state.soundEnabled);
+        button.setAttribute('aria-label', 'Настройки звука. Звук ' + (state.soundEnabled?'включён':'выключен'));
       }
       document.getElementById('mistakes-badge-sub').textContent = state.mistakeQueue.length || "";
       if(currentTask) renderDesktopMentor();
@@ -4089,10 +4094,7 @@
       box.querySelector('.go-stats').onclick=()=>switchTab('profile');
       document.getElementById('btn-mentor-full-rule').addEventListener('click', () => {
         playTone('tap');
-        activeTheorySub = 'rules';
-        activeGuideNum = num;
-        switchTab('theory');
-        renderTheoryUI();
+        reference30.fromTask(num);
       });
     }
 
@@ -4466,10 +4468,7 @@
       document.getElementById('btn-start-rematch')?.addEventListener('click', startRematch);
       document.getElementById('btn-quick-rule').addEventListener('click', () => {
         playTone('tap');
-        activeTheorySub = 'rules';
-        activeGuideNum = currentTask.num;
-        switchTab('theory');
-        renderTheoryUI();
+        reference30.fromTask(currentTask.num);
       });
 
       if (!taskChecked) {
@@ -4619,10 +4618,7 @@
           playTone('tap'); pickNextBlitz();
         });
         document.getElementById('btn-blitz-rule').addEventListener('click', () => {
-          activeTheorySub = 'rules';
-          activeGuideNum = currentBlitz.task;
-          switchTab('theory');
-          renderTheoryUI();
+          reference30.fromTask(currentBlitz.task);
         });
       }
     }
@@ -4644,6 +4640,7 @@
       // Toggle sub-panels
       document.querySelectorAll('.theory-sub-btn').forEach(btn => {
         const active = btn.dataset.theorySub === activeTheorySub;
+        btn.setAttribute('aria-pressed',String(active));
         btn.className = active
           ? 'theory-sub-btn tap-btn py-2.5 px-2 rounded-xl border text-xs font-extrabold bg-red-600/20 border-red-500 text-white'
           : 'theory-sub-btn tap-btn py-2.5 px-2 rounded-xl border text-xs font-extrabold bg-panel border-slate-800 text-slate-300';
@@ -4668,30 +4665,7 @@
           : 'guide-pill tap-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border bg-panel border-slate-800 text-slate-300';
       });
 
-      // Render active guide
-      const guide = FULL_GUIDES[activeGuideNum];
-      document.getElementById("rules26").value=activeGuideNum;
-      const guideBox = document.getElementById('theory-guide-content');
-      guideBox.innerHTML = `
-        <div class="bg-panel border border-slate-800 rounded-2xl p-4 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-black text-base text-white">${guide.title}</h3>
-            <button id="btn-drill-from-guide" type="button" class="tap-btn shrink-0 px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-extrabold">Тренироваться</button>
-          </div>
-          ${rule27(Number(activeGuideNum))}
-          <details class="extra27"><summary>Дополнительные пояснения и примеры</summary>
-          ${workedCase(activeGuideNum)}
-          ${guide.sections.map(sec => `<section><h4>${sec.head}</h4><ul>${sec.items.map(it=>`<li>${it}</li>`).join('')}</ul></section>`).join('')}
-          </details>
-        </div>
-      `;
-      document.getElementById('btn-drill-from-guide').addEventListener('click', () => {
-        playTone('tap');
-        switchTab('train');
-        selectedTaskFilter=String(activeGuideNum);
-        setTrainMode('classic');
-      });
-
+      reference30.render();
       // Render filtered etymology list
       const filteredEtym = activeEtymFilter === 'all'
         ? ETYMOLOGY_LIST
@@ -6197,6 +6171,7 @@
         showToast('Сначала сдай экзамен или удали его черновик');
         return;
       }
+      if(currentTab==='theory'&&tab!=='theory')reference30.leave();
       currentTab = tab;
       document.body.dataset.view = tab;
       document.getElementById('difficulty-picker').open=false;
@@ -6412,7 +6387,7 @@
         }
       });
       if ('serviceWorker' in navigator && ['https:', 'http:'].includes(location.protocol)) {
-        navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(refresh).catch(() => {});
+        offlineCopy30().then(refresh).catch(() => {});
       }
     }
 
@@ -7814,7 +7789,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       initStudyFeatures();
       initMasterCourse();
-      if (document.body.classList.contains('course-window')) { if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{}); return; }
+      if (document.body.classList.contains('course-window')) { if ('serviceWorker' in navigator) offlineCopy30().catch(()=>{}); return; }
       updateHeader();
       renderTheoryUI();
       document.getElementById('difficulty-picker').addEventListener('click',event=>{
@@ -7923,7 +7898,7 @@
           } else if ((e.key === 'Escape' || e.key === 'Backspace') && !taskChecked) {
             playTone('tap'); selectedDigits = []; renderTaskCard(false);
           } else if (e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'к') {
-            playTone('tap'); activeTheorySub = 'rules'; activeGuideNum = currentTask.num; switchTab('theory'); renderTheoryUI();
+            playTone('tap'); reference30.fromTask(currentTask.num);
           }
         } else if (currentTab === 'blitz' && currentBlitz) {
           if (/^[1-3]$/.test(e.key) && !blitzAnswered) {
@@ -7975,6 +7950,7 @@
       document.querySelectorAll('.theory-sub-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           playTone('nav');
+          reference30.clear();
           activeTheorySub = btn.dataset.theorySub;
           renderTheoryUI();
         });
@@ -8075,13 +8051,6 @@
           renderTheoryUI();
         });
       });
-      document.getElementById('btn-sound-toggle').addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        saveState(); updateHeader();
-        if (state.soundEnabled) playTone('tap'); else silenceCue();
-        showToast(state.soundEnabled ? 'Звук включён 🔊' : 'Звук выключен 🔇');
-      });
-
       const modal = document.getElementById('reset-modal');
       document.getElementById('btn-open-reset').addEventListener('click', () => {
         playTone('tap'); modal.showModal();
@@ -8139,9 +8108,11 @@
 <script src="./workbook/chapters27.js"></script>
 <script src="./workbook/reader27.js"></script>
 <script src="./workbook/practice28.js"></script>
-<script src="./workbook/library28.js"></script>
+<script src="./workbook/library30.js"></script>
 <script src="./workbook/desk28.js"></script>
+<script src="./workbook/brief30.js"></script>
+<script src="./workbook/quick30.js"></script>
 <script src="./workbook/study.js?v=atlas"></script>
 <script src="./workbook/atelier.js"></script>
-<script src="./workbook/edition27.js"></script></body>
+<script src="./workbook/edition30.js"></script></body>
 </html>

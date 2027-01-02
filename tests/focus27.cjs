@@ -33,7 +33,7 @@ const twin=paperBank[26].find(t=>t.src===155);
 assert(testAnswer(twin,'83 77'));assert(testAnswer(twin,'77 83'));assert(!testAnswer(twin,'73 78'));
 const hashes=new Set();
 for(let i=0;i<16;i++)for(const type of ['tap','nav','ok','err']){
- const data=fs.readFileSync('workbook/sounds/packs/'+i+'-'+type+'.wav');
+ const data=fs.readFileSync('workbook/sounds/packs30/'+i+'-'+type+'.wav');
  assert.equal(data.readUInt16LE(22),2);
  assert.equal(data.readUInt32LE(24),24000);
  const samples=new Int16Array(data.buffer,data.byteOffset+44,(data.length-44)/2);
