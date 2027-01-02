@@ -1,4 +1,4 @@
-The 64 current cues in packs/ are synthesized from oscillators and filtered noise. Rebuild with tools/soundscapes.py.
+The 64 interface sound effects in release 30 use original audio generated with Sound. Edited, filtered and mixed for this project.
 
 Legacy audio (not loaded by the current player)
 Source: freedesktop sound theme 0.8
